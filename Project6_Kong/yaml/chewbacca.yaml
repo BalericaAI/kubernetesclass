@@ -2,4 +2,10 @@ apiVersion: configuration.konghq.com/v1
 kind: KongConsumer
 metadata:
   name: chewbacca
+  annotations:
+    # Required: without this annotation the ingress controller ignores the consumer.
+    kubernetes.io/ingress.class: kong
 username: chewbacca
+# Links the credential Secret(s) to this consumer (see chewbacca_key.yaml).
+credentials:
+  - chewbacca-apikey

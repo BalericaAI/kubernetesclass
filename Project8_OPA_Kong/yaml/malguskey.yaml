@@ -1,8 +1,19 @@
-apiVersion: configuration.konghq.com/v1
-kind: KongCredential
+# NOTE: the old `kind: KongCredential` CRD was removed from the Kong Ingress
+# Controller (KIC 2.x+). Credentials are now Secrets referenced by the consumer.
+apiVersion: v1
+kind: Secret
 metadata:
-  name: chewbacca
-consumerRef: chewbacca
-type: key-auth
-config:
-  key:  sith-control
+  name: malgus-sith-key
+  labels:
+    konghq.com/credential: key-auth
+stringData:
+  key: sith-control
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: malgus-acl
+  labels:
+    konghq.com/credential: acl
+stringData:
+  group: lindworm-users

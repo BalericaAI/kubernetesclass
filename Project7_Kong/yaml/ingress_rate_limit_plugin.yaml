@@ -3,6 +3,9 @@ kind: Ingress
 metadata:
   name: hello-ingress
   annotations:
+    konghq.com/strip-path: "true"   # keep Lab 1 behavior
+    # To keep Lab 2 key-auth active at the same time, list both plugins:
+    # konghq.com/plugins: key-auth-plugin, rate-limit-plugin
     konghq.com/plugins: rate-limit-plugin
 spec:
   ingressClassName: kong
