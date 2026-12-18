@@ -1,0 +1,15 @@
+TICKET #4402 — Priority: HIGH
+
+"Same app, different cluster, and it worked fine in staging.
+Here in drill-02 the pod has been Pending for 40 minutes.
+The cluster has plenty of free CPU and memory — we checked."
+
+Your mission:
+  Make the web deployment in namespace drill-02 reach Running/Ready.
+
+Rules:
+  - Two valid fixes exist. Either is accepted.
+  - Do NOT delete the deployment and start over.
+
+Par time: 5 minutes
+Check your work:  ./malgus.sh check 02

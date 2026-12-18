@@ -1,0 +1,15 @@
+TICKET #4405 — Priority: HIGH
+
+"Web pod in drill-05 won't schedule. Describe says something
+about an unbound volume claim. Storage team swears the cluster
+has a working default StorageClass."
+
+Your mission:
+  Get the PVC Bound and the web deployment Running/Ready
+  in namespace drill-05.
+
+Hints allowed:
+  kubectl get storageclass   (know what the cluster actually offers)
+
+Par time: 6 minutes
+Check your work:  ./malgus.sh check 05

@@ -1,0 +1,17 @@
+TICKET #4410 — Priority: CRITICAL — PROD IS DEGRADED
+
+"Release 2.0 of web just went out to drill-10 and it is BAD.
+The rollout is stuck half-finished. One old pod is still
+serving, the new one will never come up. Leadership wants
+the site back on the last known good version NOW. You do
+not have time to debug release 2.0."
+
+Your mission:
+  Get the web deployment in drill-10 fully back to the last
+  known good version. All replicas Running/Ready.
+
+The skill being drilled (burn it into your hands):
+  kubectl rollout history / status / undo
+
+Par time: 5 minutes
+Check your work:  ./malgus.sh check 10

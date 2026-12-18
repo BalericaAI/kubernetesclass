@@ -1,0 +1,18 @@
+TICKET #4408 — Priority: MEDIUM
+
+"Our monitoring agent runs as ServiceAccount app-sa in drill-08.
+It needs to GET, LIST and WATCH pods in its own namespace.
+It keeps getting 403 Forbidden. Someone 'set up RBAC' for it
+last sprint. Clearly."
+
+Your mission:
+  Make this return 'yes':
+    kubectl auth can-i list pods -n drill-08 \
+      --as=system:serviceaccount:drill-08:app-sa
+
+Rules:
+  - Least privilege. Do NOT bind cluster-admin and walk away.
+    The check will fail you for granting '*' on anything.
+
+Par time: 8 minutes
+Check your work:  ./malgus.sh check 08

@@ -1,0 +1,12 @@
+TICKET #4403 — Priority: MEDIUM
+
+"The new release went out and now the pod flaps between
+two weird states. The app never comes up. Registry team
+says the registry is healthy."
+
+Your mission:
+  Make the web deployment in namespace drill-03 reach Running/Ready.
+  The team intended to ship nginx 1.27.
+
+Par time: 4 minutes
+Check your work:  ./malgus.sh check 03
