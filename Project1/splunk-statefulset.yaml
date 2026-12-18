@@ -19,9 +19,9 @@ metadata:
   name: splunk-config
   namespace: splunk
 data:
-  # Example: Splunk container images often support start args + accept license.
+  # The official splunk/splunk image requires both license acceptances:
   SPLUNK_START_ARGS: "--accept-license"
-  # If your image expects different env vars, adjust here.
+  SPLUNK_GENERAL_TERMS: "--accept-sgt-current"
   # You can also store non-sensitive config files in ConfigMaps.
 ---
 # Headless Service: required for stable network identity in StatefulSets
@@ -37,9 +37,11 @@ spec:
   ports:
     - name: http
       port: 8091
-      targetPort: 8091
+      targetPort: 8000
 ---
 # ClusterIP Service: stable service name for Ingress to target
+# Class convention (enforced later by the OPA labs): service port 8091.
+# Splunk Web listens on 8000 inside the container -> targetPort 8000.
 apiVersion: v1
 kind: Service
 metadata:
@@ -52,7 +54,7 @@ spec:
   ports:
     - name: http
       port: 8091
-      targetPort: 8091
+      targetPort: 8000
 ---
 apiVersion: apps/v1
 kind: StatefulSet
@@ -72,17 +74,24 @@ spec:
     spec:
       containers:
         - name: splunk
-          image: <your-registry>/splunk:latest
+          image: splunk/splunk:9.4
           imagePullPolicy: IfNotPresent
           ports:
-            - name: http
-              containerPort: 8091
+            - name: web
+              containerPort: 8000   # Splunk Web UI
+            - name: mgmt
+              containerPort: 8089   # management API
           env:
             - name: SPLUNK_START_ARGS
               valueFrom:
                 configMapKeyRef:
                   name: splunk-config
                   key: SPLUNK_START_ARGS
+            - name: SPLUNK_GENERAL_TERMS
+              valueFrom:
+                configMapKeyRef:
+                  name: splunk-config
+                  key: SPLUNK_GENERAL_TERMS
             - name: SPLUNK_PASSWORD
               valueFrom:
                 secretKeyRef:
@@ -90,7 +99,26 @@ spec:
                   key: SPLUNK_PASSWORD
           volumeMounts:
             - name: splunk-storage
-              mountPath: /opt/splunk
+              # Mount var only. Mounting an empty volume over /opt/splunk
+              # would bury the files installed in the image and break startup.
+              mountPath: /opt/splunk/var
+          # Splunk takes a few minutes to initialize on first boot.
+          # startupProbe keeps liveness from killing it mid-initialization.
+          startupProbe:
+            httpGet:
+              path: /en-US/account/login
+              port: web
+            periodSeconds: 10
+            failureThreshold: 60
+          readinessProbe:
+            httpGet:
+              path: /en-US/account/login
+              port: web
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: web
+            periodSeconds: 20
           resources:
             requests:
               cpu: "500m"
@@ -115,12 +143,13 @@ metadata:
   name: splunk-ingress
   namespace: splunk
   annotations:
-    # Requires NGINX Ingress Controller installed in cluster
-    kubernetes.io/ingress.class: "nginx"
     nginx.ingress.kubernetes.io/proxy-body-size: "50m"
     nginx.ingress.kubernetes.io/proxy-read-timeout: "600"
     nginx.ingress.kubernetes.io/proxy-send-timeout: "600"
 spec:
+  # Requires NGINX Ingress Controller installed in cluster.
+  # ingressClassName replaces the deprecated kubernetes.io/ingress.class annotation.
+  ingressClassName: nginx
   rules:
     - host: splunk.example.com
       http:
