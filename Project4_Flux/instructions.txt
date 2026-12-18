@@ -62,7 +62,9 @@ flux get kustomizations -A
 Option B: YAML-only install + GitRepository/Kustomization (no bootstrap)
 1) Install Flux controllers (official install manifest)
 
-kubectl apply -f https://github.com/fluxcd/flux2/releases/latest/download/install.yaml
+Pin a release — don't install "latest" in class or prod:
+
+kubectl apply -f https://github.com/fluxcd/flux2/releases/download/v2.7.5/install.yaml
 
 kubectl -n flux-system get pods
 

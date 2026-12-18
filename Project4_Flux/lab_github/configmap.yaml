@@ -5,5 +5,6 @@ metadata:
   namespace: splunk-dev
 data:
   SPLUNK_START_ARGS: "--accept-license"
+  SPLUNK_GENERAL_TERMS: "--accept-sgt-current-at-splunk-com"
   SPLUNK_ENABLE_LISTEN: "9997"
   SPLUNK_HOME: "/opt/splunk"

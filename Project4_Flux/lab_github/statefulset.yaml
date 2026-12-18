@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
         - name: splunk
-          image: splunk/splunk:latest
+          image: splunk/splunk:9.4
           imagePullPolicy: IfNotPresent
           ports:
             - name: web
@@ -38,6 +38,19 @@ spec:
                 secretKeyRef:
                   name: splunk-secret
                   key: SPLUNK_PASSWORD
+          # Probes make "Ready" mean "Splunk Web answers" — this is what the
+          # Flux Kustomization's `wait: true` blocks on.
+          startupProbe:
+            httpGet:
+              path: /en-US/account/login
+              port: 8000
+            periodSeconds: 10
+            failureThreshold: 60
+          readinessProbe:
+            httpGet:
+              path: /en-US/account/login
+              port: 8000
+            periodSeconds: 10
           volumeMounts:
             - name: splunk-data
               mountPath: /opt/splunk/var
