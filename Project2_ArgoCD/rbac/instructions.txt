@@ -18,6 +18,17 @@ admins
 
 Even if you don’t wire SSO yet, this teaches the RBAC mechanics.
 
+No SSO? Use a local user (this is what the lab verifies):
+
+kubectl apply -f argocd-local-users.yaml
+kubectl -n argocd rollout restart deployment argocd-server
+
+Then, logged in as admin, set the student password:
+argocd login localhost:9081 --insecure --username admin --password <admin-pw>
+argocd account update-password --account student --new-password <student-pw>
+
+The rbac-cm binds the local user with:  g, student, role:devtest-operator
+
 
 2) Create/Update argocd-rbac-cm
 argocd-rbac-cm.yaml

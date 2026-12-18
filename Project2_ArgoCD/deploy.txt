@@ -1,14 +1,26 @@
-kubectl apply -f argocd-namespace.yaml
-kubectl apply -f argocd-deploy.yaml
-kubectl apply -f argocd-repo.yaml
-kubectl apply -f argocd-controller.yaml
-kubectl apply -f argocd-port.yaml
-kubectl apply -f argocd-chewbacca.yaml
+Step 1 — Namespace
 
-Verify 
+kubectl apply -f argocd-namespace.yaml
+
+Step 2 — Install Argo CD (official manifests, pinned version)
+
+Argo CD is more than three deployments: it needs CRDs (Application,
+AppProject), redis, service accounts, RBAC, and its ConfigMaps/Secrets.
+Install the official bundle; do NOT hand-roll the components.
+
+kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/v2.13.3/manifests/install.yaml
+
+Step 3 — Expose the UI (class convention: NodePort 30081, port 9081)
+
+kubectl apply -f argocd-port.yaml
+
+Step 4 — Verify
 
 kubectl -n argocd get pods
 kubectl -n argocd get svc
+kubectl get crd | grep argoproj
+
+All pods Running/Ready before you continue ("Stop and Fix" rule).
 
 Step 5 — Access Argo CD UI
 If using NodePort:
@@ -21,19 +33,29 @@ http://<NODE-IP>:30081
 kubectl -n argocd port-forward svc/argocd-server 9081:9081
 
 In Browser
-http://localhost:9081
+https://localhost:9081
+
+(The official install serves TLS with a self-signed certificate, so the
+browser will warn — expected in the lab. Accept and continue.)
 
 Step 6 — Initial Admin Password
 
 Username: admin
+Password:
 
+kubectl -n argocd get secret argocd-initial-admin-secret \
+  -o jsonpath='{.data.password}' | base64 -d; echo
 
-For Splunk as an example 
+(Delete that secret after you change the password. Teaching point:
+initial credentials are bootstrap material, not permanent credentials.)
+
+For Splunk as an example
+
+Edit splunk-app.yaml: set repoURL to YOUR repo (the one with your
+Project1 Splunk manifests under a splunk/ folder), then:
 
 kubectl apply -f splunk-app.yaml
 
-Verify 
+Verify
 kubectl -n argocd get applications
 kubectl -n splunk get pods,svc,pvc,ingress
-
-
