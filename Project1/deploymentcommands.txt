@@ -6,6 +6,15 @@ kubectl get pods
 kubectl get pvc
 kubectl get svc
 
+Splunk takes a few minutes to initialize on first boot.
+Wait for READY 1/1, then test the service from inside the cluster
+(class convention: service port 8091 -> Splunk Web on 8000):
+
+kubectl run tmp-curl --rm -it --image=curlimages/curl --restart=Never -- \
+  curl -s -o /dev/null -w "%{http_code}\n" http://splunk-service:8091/en-US/account/login
+
+Expect: 200
+
 
 kubectl apply -f splunk-statefulset.yaml
 kubectl -n splunk get pods,svc,pvc,ingress

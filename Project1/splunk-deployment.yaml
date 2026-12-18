@@ -16,17 +16,41 @@ spec:
     spec:
       containers:
         - name: splunk
-          image: <your-registry>/splunk:latest
+          image: splunk/splunk:9.4
           ports:
-            - containerPort: 8091
+            - name: web
+              containerPort: 8000   # Splunk Web UI
+            - name: mgmt
+              containerPort: 8089   # Splunk management API
           env:
             - name: SPLUNK_START_ARGS
               value: "--accept-license"
+            - name: SPLUNK_GENERAL_TERMS
+              value: "--accept-sgt-current"   # required by splunk/splunk >= 9.1
             - name: SPLUNK_PASSWORD
               value: "ChangeMe123!"   # TEACH: move to Secret later
           volumeMounts:
             - name: splunk-storage
-              mountPath: /opt/splunk
+              # Mount var only. Mounting an empty volume over /opt/splunk
+              # would bury the files installed in the image and break startup.
+              mountPath: /opt/splunk/var
+          # Splunk takes a few minutes to initialize on first boot.
+          # startupProbe keeps liveness from killing it mid-initialization.
+          startupProbe:
+            httpGet:
+              path: /en-US/account/login
+              port: web
+            periodSeconds: 10
+            failureThreshold: 60
+          readinessProbe:
+            httpGet:
+              path: /en-US/account/login
+              port: web
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: web
+            periodSeconds: 20
           resources:
             requests:
               cpu: "500m"

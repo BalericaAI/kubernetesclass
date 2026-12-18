@@ -4,8 +4,6 @@ metadata:
   name: splunk-ingress
   namespace: splunk
   annotations:
-    kubernetes.io/ingress.class: "nginx"
-
     # Tell cert-manager which issuer to use:
     cert-manager.io/cluster-issuer: "letsencrypt-staging"
 
@@ -17,6 +15,8 @@ metadata:
     # Optional: force HTTPS
     nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
 spec:
+  # ingressClassName replaces the deprecated kubernetes.io/ingress.class annotation.
+  ingressClassName: nginx
   tls:
     - hosts:
         - splunk.example.com

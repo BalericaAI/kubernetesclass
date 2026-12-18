@@ -8,8 +8,10 @@ spec:
     app: splunk
   ports:
     - name: http
+      # Class convention (enforced later by the OPA labs): service port 8091.
+      # Splunk Web listens on 8000 inside the container, so targetPort is 8000.
       port: 8091
-      targetPort: 8091
+      targetPort: 8000
 
 
 
