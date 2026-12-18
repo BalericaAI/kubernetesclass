@@ -1,4 +1,6 @@
-kubectl apply -f https://raw.githubusercontent.com/open-policy-agent/gatekeeper/master/deploy/gatekeeper.yaml
+Pin a release — never install policy engines from master in class or prod:
+
+kubectl apply -f https://raw.githubusercontent.com/open-policy-agent/gatekeeper/v3.19.1/deploy/gatekeeper.yaml
 
 
 kubectl -n gatekeeper-system get pods

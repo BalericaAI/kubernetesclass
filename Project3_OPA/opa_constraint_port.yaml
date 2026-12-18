@@ -9,6 +9,7 @@ spec:
         kind: K8sServicePortByEnv
       validation:
         openAPIV3Schema:
+          type: object   # required: Gatekeeper enforces structural schemas
           properties:
             namespaceLabelKey:
               type: string
