@@ -15,8 +15,11 @@ spec:
     spec:
       containers:
       - name: lindworm
-        image: hashicorp/http-echo
+        image: hashicorp/http-echo:1.0.0
         args:
         - "-text=Lindworm system online"
+        # http-echo listens on 5678 unless told otherwise; containerPort alone
+        # does NOT change the listening port.
+        - "-listen=:3653"
         ports:
         - containerPort: 3653

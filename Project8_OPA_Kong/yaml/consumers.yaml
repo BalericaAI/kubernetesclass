@@ -1,0 +1,24 @@
+# Stage 3 — Make Kong USERS!!!
+# Two consumers, each linked to an API key Secret and an ACL group Secret
+# (see chewbaccakey.yaml / malguskey.yaml).
+apiVersion: configuration.konghq.com/v1
+kind: KongConsumer
+metadata:
+  name: chewbacca
+  annotations:
+    kubernetes.io/ingress.class: kong
+username: chewbacca
+credentials:
+  - chewbacca-wookie-key
+  - chewbacca-acl
+---
+apiVersion: configuration.konghq.com/v1
+kind: KongConsumer
+metadata:
+  name: darth-malgus
+  annotations:
+    kubernetes.io/ingress.class: kong
+username: darth-malgus
+credentials:
+  - malgus-sith-key
+  - malgus-acl

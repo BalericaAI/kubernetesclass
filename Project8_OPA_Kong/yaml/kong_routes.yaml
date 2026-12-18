@@ -1,0 +1,84 @@
+# Stages 2 + 5 answer key — Kong routing, authentication, and authorization.
+#
+#   /falcon   -> falcon-service   (falcon namespace,   port 12000)
+#   /lindworm -> lindworm-service (lindworm namespace, port 3653)
+#
+# key-auth answers WHO you are (401 without a valid key).
+# acl answers WHAT you may reach (403 if your group is not allowed).
+# KongPlugin is a namespaced resource, so each namespace gets its own pair.
+
+apiVersion: configuration.konghq.com/v1
+kind: KongPlugin
+metadata:
+  name: key-auth
+  namespace: falcon
+plugin: key-auth
+---
+apiVersion: configuration.konghq.com/v1
+kind: KongPlugin
+metadata:
+  name: falcon-acl
+  namespace: falcon
+plugin: acl
+config:
+  allow:
+    - falcon-users
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: falcon-ingress
+  namespace: falcon
+  annotations:
+    konghq.com/strip-path: "true"
+    konghq.com/plugins: key-auth, falcon-acl
+spec:
+  ingressClassName: kong
+  rules:
+  - http:
+      paths:
+      - path: /falcon
+        pathType: Prefix
+        backend:
+          service:
+            name: falcon-service
+            port:
+              number: 12000
+---
+apiVersion: configuration.konghq.com/v1
+kind: KongPlugin
+metadata:
+  name: key-auth
+  namespace: lindworm
+plugin: key-auth
+---
+apiVersion: configuration.konghq.com/v1
+kind: KongPlugin
+metadata:
+  name: lindworm-acl
+  namespace: lindworm
+plugin: acl
+config:
+  allow:
+    - lindworm-users
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: lindworm-ingress
+  namespace: lindworm
+  annotations:
+    konghq.com/strip-path: "true"
+    konghq.com/plugins: key-auth, lindworm-acl
+spec:
+  ingressClassName: kong
+  rules:
+  - http:
+      paths:
+      - path: /lindworm
+        pathType: Prefix
+        backend:
+          service:
+            name: lindworm-service
+            port:
+              number: 3653

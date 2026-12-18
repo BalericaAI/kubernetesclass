@@ -56,9 +56,6 @@ Lindworm Deployment https://github.com/BalericaAI/kubernetesclass/blob/main/Proj
 
 Stage 1: Service Deployment
 
-falcon: https://github.com/BalericaAI/kubernetesclass/blob/main/Project8_OPA_Kong/yaml/falcon.yaml
-lindworm: https://github.com/BalericaAI/kubernetesclass/blob/main/Project8_OPA_Kong/yaml/lindworm.yaml
-
 Services: https://github.com/BalericaAI/kubernetesclass/blob/main/Project8_OPA_Kong/yaml/services.yaml
 
 
@@ -70,11 +67,16 @@ Routes must exist:
         /falcon
         /lindworm
 
+(Answer key — routing + auth + ACL authorization in one file:
+https://github.com/BalericaAI/kubernetesclass/blob/main/Project8_OPA_Kong/yaml/kong_routes.yaml )
+
 Make Kong USERS!!!
 
 Stage 3 Consumers
         chewbacca
         darth-malgus
+
+Consumers: https://github.com/BalericaAI/kubernetesclass/blob/main/Project8_OPA_Kong/yaml/consumers.yaml
 API Keys
 
 Example expectation:
@@ -117,7 +119,7 @@ We enforce:
         lindworm namespace → only port 3653 allowed
 
 
-OPA Constraint Template: https://github.com/BalericaAI/kubernetesclass/blob/main/Project8_OPA_Kong/OPA/opa_constraint_ports.yaml
+OPA Constraint Template: https://github.com/BalericaAI/kubernetesclass/blob/main/Project8_OPA_Kong/OPA/opa_constraint_template.yaml
 OPA Constraint Ports: https://github.com/BalericaAI/kubernetesclass/blob/main/Project8_OPA_Kong/OPA/opa_constraint_ports.yaml
 
 Phase 5 — Kong Layer (Still Required)

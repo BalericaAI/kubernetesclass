@@ -15,8 +15,11 @@ spec:
     spec:
       containers:
       - name: falcon
-        image: hashicorp/http-echo
+        image: hashicorp/http-echo:1.0.0
         args:
         - "-text=Falcon system online"
+        # http-echo listens on 5678 unless told otherwise; containerPort alone
+        # does NOT change the listening port.
+        - "-listen=:12000"
         ports:
         - containerPort: 12000
