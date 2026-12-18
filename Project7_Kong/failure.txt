@@ -34,3 +34,8 @@ Lesson:
 
 identity failure and quota failure are different states
 
+Bonus observation (try it!): when key-auth and rate-limiting are both active,
+Kong counts the limit PER CONSUMER — an authenticated user gets their own
+5/min bucket instead of sharing the anonymous one. "A valid user can still
+be a problem."
+
