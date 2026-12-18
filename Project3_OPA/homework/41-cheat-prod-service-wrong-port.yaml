@@ -9,4 +9,4 @@ spec:
   ports:
     - name: http
       port: 28091
-      targetPort: 8091
+      targetPort: 8000   # Splunk Web listens on 8000 (see Project1)

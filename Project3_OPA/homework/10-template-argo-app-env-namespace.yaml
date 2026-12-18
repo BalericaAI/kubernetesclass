@@ -9,6 +9,7 @@ spec:
         kind: K8sArgoAppEnvironment
       validation:
         openAPIV3Schema:
+          type: object   # required: Gatekeeper enforces structural schemas
           properties:
             envLabelKey:
               type: string
