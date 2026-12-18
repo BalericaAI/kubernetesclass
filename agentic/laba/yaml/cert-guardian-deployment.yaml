@@ -1,4 +1,3 @@
-```yaml id="fd4g1g"
 apiVersion: apps/v1
 kind: Deployment
 
@@ -26,8 +25,7 @@ spec:
 
       - name: cert-guardian
 
-        image: \
-gcr.io/PROJECT_ID/cert-guardian-agent:v1
+        image: gcr.io/PROJECT_ID/cert-guardian-agent:v1
 
         resources:
           requests:
@@ -42,4 +40,3 @@ gcr.io/PROJECT_ID/cert-guardian-agent:v1
           runAsNonRoot: true
           readOnlyRootFilesystem: true
           allowPrivilegeEscalation: false
-```

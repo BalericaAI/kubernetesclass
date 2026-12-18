@@ -6,5 +6,4 @@ metadata:
   namespace: ai-agents
 
   annotations:
-    iam.gke.io/gcp-service-account: \
-      mcp-observer-agent@PROJECT_ID.iam.gserviceaccount.com
+    iam.gke.io/gcp-service-account: mcp-observer-agent@PROJECT_ID.iam.gserviceaccount.com

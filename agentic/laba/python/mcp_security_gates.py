@@ -1,4 +1,3 @@
-```python
 import json
 from kubernetes import client, config
 
@@ -297,4 +296,3 @@ if __name__ == "__main__":
     check_network_policies()
 
     print("\n=== SECURITY REVIEW COMPLETE ===\n")
-```

@@ -19,7 +19,7 @@ spec:
           containers:
           - name: trivy
 
-            image: aquasec/trivy:latest
+            image: aquasec/trivy:0.58.2
 
             command:
             - trivy

@@ -20,7 +20,7 @@ spec:
           containers:
           - name: prowler
 
-            image: toniblyx/prowler:latest
+            image: toniblyx/prowler:4.6.1
 
             args:
             - gcp

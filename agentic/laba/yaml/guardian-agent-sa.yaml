@@ -6,5 +6,4 @@ metadata:
   namespace: ai-governance
 
   annotations:
-    iam.gke.io/gcp-service-account: \
-      guardian-agent@PROJECT_ID.iam.gserviceaccount.com
+    iam.gke.io/gcp-service-account: guardian-agent@PROJECT_ID.iam.gserviceaccount.com

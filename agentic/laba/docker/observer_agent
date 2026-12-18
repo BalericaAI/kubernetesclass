@@ -1,4 +1,3 @@
-```dockerfile id="zb3e08"
 FROM python:3.11-slim
 
 WORKDIR /app
@@ -11,4 +10,3 @@ google-cloud-aiplatform \
 vertexai
 
 CMD ["python", "observer_agent.py"]
-```
