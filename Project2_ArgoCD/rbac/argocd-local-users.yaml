@@ -1,0 +1,15 @@
+# Local Argo CD users for the RBAC lab (no SSO required).
+# This patches the argocd-cm that the official install created.
+# Apply, then set each user's password as admin:
+#   argocd account update-password --account student
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-cm
+  namespace: argocd
+  labels:
+    app.kubernetes.io/name: argocd-cm
+    app.kubernetes.io/part-of: argocd
+data:
+  # "apiKey" lets the account create tokens; "login" allows UI/CLI login.
+  accounts.student: apiKey, login

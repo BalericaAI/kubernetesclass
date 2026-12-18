@@ -38,8 +38,11 @@ data:
     p, role:admin, *, *, *, allow
 
     # --- Group/User bindings ---
-    # Group "students" gets dev/test operator permissions
+    # Group "students" gets dev/test operator permissions (SSO path)
     g, students, role:devtest-operator
 
-    # Group "admins" gets full admin
+    # Group "admins" gets full admin (SSO path)
     g, admins, role:admin
+
+    # Local lab user (no SSO): see argocd-local-users.yaml
+    g, student, role:devtest-operator
