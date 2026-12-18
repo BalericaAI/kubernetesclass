@@ -1,0 +1,38 @@
+# Template: substitute the approved digest, lab ID and service FQDN.
+# One isolated, short-lived probe; no API token, no service, no credentials.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: gate01-dns-probe
+  namespace: security-testing
+  labels:
+    app.kubernetes.io/part-of: project9-opa-runtime
+    daneel.lab/id: replace-me
+    daneel.lab/gate01-dns-probe: "true"
+spec:
+  restartPolicy: Never
+  activeDeadlineSeconds: 60
+  automountServiceAccountToken: false
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 65532
+    runAsGroup: 65532
+    seccompProfile:
+      type: RuntimeDefault
+  containers:
+    - name: dns
+      image: REPLACE_APPROVED_BUSYBOX_IMAGE_WITH_SHA256_DIGEST
+      imagePullPolicy: IfNotPresent
+      command: ["nslookup", "REPLACE_DNS_TARGET"]
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop: ["ALL"]
+      resources:
+        requests:
+          cpu: 10m
+          memory: 16Mi
+        limits:
+          cpu: 50m
+          memory: 64Mi

@@ -1,0 +1,8 @@
+{
+  "gate01_run_id": "REPLACE_ACCEPTED_GATE01_FINAL_RUN_ID",
+  "gate01_acceptance_ref": "REPLACE_INSTRUCTOR_APPROVAL_REFERENCE",
+  "kingdoms_image": "REPLACE_SHARED_IMAGE_WITH_SHA256_DIGEST",
+  "python_base_image": "REPLACE_REVIEWED_PYTHON_3_12_BASE_IMAGE_WITH_SHA256_DIGEST",
+  "image_review_ref": "REPLACE_BUILD_SCAN_AND_RELEASE_REVIEW_REFERENCE",
+  "maximum_probe_age_minutes": 60
+}

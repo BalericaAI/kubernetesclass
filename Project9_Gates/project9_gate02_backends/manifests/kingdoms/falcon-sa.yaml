@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: falcon-sa
+  namespace: falcon
+  labels:
+    app.kubernetes.io/part-of: project9-opa-runtime
+    app.kubernetes.io/name: falcon
+    app.kubernetes.io/component: backend
+    daneel.lab/id: replace-me
+automountServiceAccountToken: false

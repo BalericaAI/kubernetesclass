@@ -1,0 +1,33 @@
+{
+  "lab_id": "REPLACE_LAB_ID",
+  "project_id": "REPLACE_GCP_PROJECT",
+  "cluster_name": "REPLACE_CLUSTER_NAME",
+  "cluster_location": "REPLACE_REGION_OR_ZONE",
+  "expected_context": "REPLACE_APPROVED_CONTEXT",
+  "expected_api_server": "REPLACE_HTTPS_API_SERVER",
+  "expected_kube_system_uid": "REPLACE_KUBE_SYSTEM_NAMESPACE_UID",
+  "expected_gke_cluster_id": "REPLACE_GKE_CLUSTER_ID",
+  "expected_kubectl_version": "REPLACE_FULL_CLIENT_GITVERSION",
+  "expected_server_version": "REPLACE_FULL_SERVER_GITVERSION",
+  "minimum_ready_nodes": 1,
+  "namespace_creation": "student",
+  "foundation_review_ref": "REPLACE_APPROVED_REVIEW_REFERENCE",
+  "ingress_review_ref": "REPLACE_APPROVED_INGRESS_REVIEW_REFERENCE",
+  "rbac_review_ref": "REPLACE_APPROVED_RBAC_REVIEW_REFERENCE",
+  "kong": {
+    "namespace": "REPLACE_EXISTING_KONG_NAMESPACE",
+    "deployments": ["REPLACE_KONG_PROXY_DEPLOYMENT"],
+    "service": "REPLACE_KONG_PROXY_SERVICE",
+    "proxy_service_type": "ClusterIP",
+    "https_service_port": 443
+  },
+  "gatekeeper": {
+    "namespace": "REPLACE_EXISTING_GATEKEEPER_NAMESPACE",
+    "deployments": ["REPLACE_GATEKEEPER_CONTROLLER_DEPLOYMENT"],
+    "service": "REPLACE_GATEKEEPER_WEBHOOK_SERVICE",
+    "webhook": "REPLACE_GATEKEEPER_VALIDATING_WEBHOOK_CONFIGURATION"
+  },
+  "dns_target": "kubernetes.default.svc.cluster.local",
+  "dns_probe_image": "REPLACE_APPROVED_BUSYBOX_IMAGE_WITH_SHA256_DIGEST",
+  "dns_max_age_minutes": 60
+}

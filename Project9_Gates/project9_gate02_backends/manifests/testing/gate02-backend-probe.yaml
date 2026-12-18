@@ -1,0 +1,42 @@
+# Temporary in-cluster service client. Render with Gate 02 render.py.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: gate02-backend-probe
+  namespace: security-testing
+  labels:
+    app.kubernetes.io/part-of: project9-opa-runtime
+    app.kubernetes.io/name: gate02-backend-probe
+    daneel.lab/id: replace-me
+spec:
+  restartPolicy: Never
+  activeDeadlineSeconds: 150
+  automountServiceAccountToken: false
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 65532
+    runAsGroup: 65532
+    seccompProfile:
+      type: RuntimeDefault
+  containers:
+    - name: probe
+      image: REPLACE_KINGDOMS_IMAGE_DIGEST
+      imagePullPolicy: IfNotPresent
+      command: ["python", "-c", REPLACE_PROBE_SCRIPT_JSON]
+      env:
+        - name: PROBE_RUN_ID
+          value: "REPLACE_PROBE_RUN_ID"
+        - name: CLUSTER_DOMAIN
+          value: "REPLACE_CLUSTER_DOMAIN"
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop: ["ALL"]
+      resources:
+        requests:
+          cpu: 50m
+          memory: 64Mi
+        limits:
+          cpu: 200m
+          memory: 128Mi

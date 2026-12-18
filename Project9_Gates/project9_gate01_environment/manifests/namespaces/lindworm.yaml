@@ -1,0 +1,11 @@
+# Template: render the reviewed student lab ID before creating.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: lindworm
+  labels:
+    app.kubernetes.io/part-of: project9-opa-runtime
+    daneel.lab/id: replace-me
+    environment: lab
+    purpose: protected-backend
+    trust-level: high
