@@ -1,128 +1,124 @@
-Kong Lab 3 — Rate Limiting
-Lab Title
+# Project 7 — Kong Lab 3: Rate Limiting
 
-Control API Abuse with Kong Rate Limiting
+Lab 2: Kong decided **who** may access the API. Lab 3: Kong decides **how
+much**. The platform lesson: *a valid user can still be a problem.*
 
-Big Idea
+> **Scenario.** You locked the API with authentication. Good. Then Chewbacca
+> sends 10,000 Lizzo-pic requests. Your app is still dead. Fix it without
+> touching application code. That is a real platform-engineering problem.
 
-A) In Kong Lab 2:--> Kong decided who may access the API.
-B) In Kong Lab 3:--> Kong decides how much access is permitted.
+## Why rate limiting exists
 
-This is the platform lesson:--> A valid user can still be a problem.”
+- protect services from accidental floods (a retry loop is a DDoS you wrote yourself)
+- reduce damage from abusive clients
+- preserve availability for everyone else
+- make API behavior predictable enough to put in a contract
 
-Learning Objectives
+## Architecture
 
-By the end of this lab, you, aka Lizzo Devote, should be able to:
+```
+Client ──> Kong Gateway ──> hello-service ──> pods
+               │
+        rate-limiting plugin: 5 req/min
+        request #6 in the window -> 429, never reaches the app
+```
 
-    explain what rate limiting is and why it matters
-    apply Kong’s rate-limiting plugin using a KongPlugin
-    enforce a per-minute request cap
-    generate request floods with curl loops or k6a
-    observe 200 OK changing into 429 Too Many Requests
-    understand the difference between unauthenticated abuse and authenticated overuse
+## Phase 2–3 — Create and attach the limit
 
-Kong’s KIC docs specifically show rate limiting by creating a KongPlugin with plugin: rate-limiting
-and setting config.minute to the allowed number of requests per minute, then associating it with a
-Kubernetes resource using konghq.com/plugins
+```bash
+kubectl apply -f yaml/rate-limit-plugin.yaml          # 5/min, policy: local
+kubectl apply -f yaml/ingress_rate_limit_plugin.yaml  # hello-ingress wears it
+```
 
+- `minute: 5` — five requests per minute, then rejection.
+- `policy: local` — each Kong node counts in memory. Fine for class; real
+  multi-node deployments use `redis` so nodes share one count.
+- Plugins attach via the `konghq.com/plugins:` annotation. To keep Lab 2's
+  key-auth active **at the same time**, list both:
+  `konghq.com/plugins: key-auth-plugin, rate-limit-plugin` (see the comment in
+  the ingress file).
 
-Scenerio
+## Phase 4 — Prove normal use still works
 
-        “You locked the API with authentication. Good.
-        Then Chewbacca sends 10,000 Lizzo pic requests.
-        Your app is still dead.
-        Fix it without touching application code.”
-        
-        That is a real platform-engineering problem.
+```bash
+curl http://localhost:8080/hello    # x3, all 200
+```
 
+Every 200 comes back with budget headers — show the class:
 
-Starting Point
+```
+RateLimit-Limit: 5
+RateLimit-Remaining: 2
+```
 
-You should already have from prior labs:
+## Phase 5 — Trigger the limit (bash floods)
 
-        hello-app
-        hello-service
-        hello-ingress
-        optional Lab 2 key auth working
+Replace `<KONG>` with your endpoint in [`bash/simpleloop.sh`](bash/simpleloop.sh)
+(no auth) or [`bash/keyloop.sh`](bash/keyloop.sh) (with key), then run.
 
-They should be able to hit
+**What you should see** (real run, 100 requests against a part-used window):
 
-curl http://<KONG>/hello
-or
-curl http://<KONG>/hello -H "apikey: super-secret-key"
+```
+2   HTTP/1.1 200
+98  HTTP/1.1 429
+```
 
+and on a rejected response:
 
-Phase 1 — Rate Limiting Purpose
+```
+HTTP/1.1 429 Too Many Requests
+Retry-After: 25
+RateLimit-Remaining: 0
+```
 
-Let's think..... Why rate limiting exists
-        protect services from accidental floods
-        reduce damage from abusive clients
-        preserve application availability
-        create predictable API behavior
+`Retry-After` is Kong telling well-behaved clients exactly when to come back.
+Real SDKs honor it; your students' retry loops should too.
 
-Kong describes rate limiting as controlling how many requests a client can make within a specified period, and frames it as a core availability and traffic-control function
+## Phase 6 — k6: the grown-up flood
 
+k6 runs scripted load (5 virtual users, 10s — see
+[`javascript/rate-test.js`](javascript/rate-test.js) and the keyed variant):
 
-Phase 2 — Create the Rate Limiting Plugin
+```bash
+k6 run rate-test.js        # ~50 requests
+curl http://localhost:8080/hello    # immediately after: 429 — window exhausted
+```
 
-For the first version, keep it simple: rate-limit-plugin.yaml: https://github.com/BalericaAI/kubernetesclass/blob/main/Project7_Kong/yaml/rate-limit-plugin.yaml
+## The subtle one: per-consumer buckets
 
-        kubectl apply -f rate-limit-plugin.yaml
+With key-auth **and** rate-limiting both attached, Kong counts the limit **per
+consumer**: anonymous traffic shares one bucket, but authenticated Chewbacca
+gets his own 5/min. Watch it (valid key, fresh window):
 
-What this means
-        allow 5 requests per minute
-        after that, Kong starts rejecting requests
-        policy: local is fine for a basic single-node/small-class lab
+```
+req 1-5: HTTP 200
+req 6-8: HTTP 429
+```
 
-Phase 3 — Attach the Plugin
+Authentication did not save him from the quota — identity just made the quota
+*his*. "A valid user can still be a problem," literally.
 
-You can attach plugins to an Ingress, Service, HTTPRoute, KongConsumer, or other supported resources using konghq.com/plugins. For this lab, attaching it to the Ingress keeps the mental model simple.
+## Failure injection ([`failure.txt`](failure.txt))
 
-Apply Ingress_Rate_Limit_Ingress.yaml
-https://github.com/BalericaAI/kubernetesclass/blob/main/Project7_Kong/yaml/ingress_rate_limit_plugin.yaml
+| Failure | What students learn |
+| --- | --- |
+| A — `minute: 1` | even normal clicking trips the limit: bad config *is* an outage |
+| B — plugin created, annotation forgotten | a plugin that isn't attached protects nothing (compare Lab 2 Failure C) |
+| C — attached to the wrong resource | scope matters: Ingress vs Service vs Consumer give different blast radii |
+| D — 401 vs 429 confusion | identity failure and quota failure are different states |
 
-        kubectl apply -f  Ingress_Rate_Limit_Ingress.yaml
+**401 vs 403 vs 429** (own this for the exam): *who are you?* / *you may not* /
+*too much, slow down*.
 
-Phase 4 — Test Slowly First
+## Deliverables ([`classwork.txt`](classwork.txt))
 
-First, prove the API still works under normal use.
+1. YAML: the KongPlugin + updated Ingress annotation.
+2. Evidence: low-volume 200s, flood output showing 429s.
+3. Answer: *Where is throttling enforced?* → At Kong, before the upstream
+   service handles the request.
 
-        curl http://<KONG>/hello
-        curl http://<KONG>/hello
-        curl http://<KONG>/hello
+## Reflection
 
-If Kong Lab 2 key-auth is still enabled:
-
-        curl http://<KONG>/hello -H "apikey: super-secret-key"
-        curl http://<KONG>/hello -H "apikey: super-secret-key"
-        curl http://<KONG>/hello -H "apikey: super-secret-key"
-
-Phase 5 — Trigger the Limit
-
-Now make them exceed the cap.
-
-Simple bash loop
-
-Without auth: https://github.com/BalericaAI/kubernetesclass/blob/main/Project7_Kong/bash/simpleloop.sh
-With auth: https://github.com/BalericaAI/kubernetesclass/blob/main/Project7_Kong/bash/keyloop.sh
-
-Apply
-
-        ./simpleloop.sh
-        ./keyloop.sh
-
-What happens?
-
-Phase 6 — Use k6 for a Realer Flood
-
-k6 is an open-source load-testing tool designed for running scripted HTTP load tests, and its docs walk through writing a simple test script and running it locally.
-
-rate-test.js            https://github.com/BalericaAI/kubernetesclass/blob/main/Project7_Kong/javascript/rate-test.js
-key_rate-test.js        https://github.com/BalericaAI/kubernetesclass/blob/main/Project7_Kong/javascript/key_rate-test.js
-
-Run it!
-
-        k6 run rate-test.js
-        k6 run key_rate-test.js
-
-What happens?
+1. Why is authentication alone not enough?
+2. Why throttle at the gateway instead of inside every microservice?
+3. How could a bad rate-limit config break production? Who notices first?

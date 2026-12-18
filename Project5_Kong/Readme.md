@@ -1,122 +1,143 @@
+# Project 5 — Kong Lab 1: Gateway Routing
 
-Lab objective
+Put an API gateway in front of a service and route by path. This is the
+foundation lab — Labs 2 (auth), 3 (rate limiting), and the Two Kingdoms finale
+all build on this exact setup, so get it solid.
 
-Students will:
+## Why this lab matters
 
-deploy a simple “hello” application
-create a Service for it
-expose it with Kong
-test access through a route like /hello
+**"Kong gives a central place to manage inbound traffic, path routing, and
+later security policies. It separates application logic from traffic
+control."** Clients never talk to pods. They talk to the gateway; the gateway
+enforces intent.
 
-Lab flow
-Phase 1 — Deploy the application
+| Object | Its one job |
+| --- | --- |
+| Deployment | manages Pods |
+| Service | abstracts Pod access (stable name + port) |
+| Ingress | declares routing *intent* |
+| Kong | *enforces* that intent |
 
-Use a tiny echo app or hello app.
+## Architecture
 
-Example deployment:
+```
+Client ──> Kong Gateway (proxy) ──> hello-service:80 ──> http-echo pods :5678
+                 ▲
+     Kong Ingress Controller (KIC)
+     watches Ingress objects, programs Kong
+```
 
-Hello App: https://github.com/BalericaAI/kubernetesclass/blob/main/Project5_Kong/yaml/helloapp.yaml
+The controller pod *translates* Kubernetes resources into Kong configuration;
+the gateway pod *carries* the traffic. Two pods, two jobs — find them both in
+Phase 3.
 
-Phase 2 — Create the Service
+## Phase 1 — Deploy the application
 
-Hello Service: https://github.com/BalericaAI/kubernetesclass/blob/main/Project5_Kong/yaml/helloservice.yaml
+```bash
+kubectl apply -f yaml/helloapp.yaml      # 2 replicas of hashicorp/http-echo:1.0.0
+kubectl apply -f yaml/helloservice.yaml  # port 80 -> targetPort 5678
+kubectl get pods
+kubectl get svc
+```
 
-Verify
+## Phase 3 — Install Kong (pinned)
 
-    kubectl get pods
-    kubectl get svc
+```bash
+helm repo add kong https://charts.konghq.com
+helm repo update
+kubectl create namespace kong
 
-Phase 3 — Install Kong
+# Pin the chart so every student gets the same Kong (0.24.0 = Gateway 3.9 / KIC 3.5)
+helm install kong kong/ingress -n kong --version 0.24.0
 
-Install via Helm: 
+kubectl get pods -n kong
+kubectl get svc -n kong
+```
 
-    helm repo add kong https://charts.konghq.com
-    helm repo update
-    
-    kubectl create namespace kong
-    
-    # Pin the chart version so every student gets the same Kong (chart 0.24.0 = Kong Gateway 3.9 / KIC 3.5)
-    helm install kong kong/ingress -n kong --version 0.24.0
+**Question time:**
+1. What is the controller pod?
+2. What is the proxy Service?
+3. What is the namespace separation buying us?
 
-Then verify:
-    kubectl get pods -n kong
-    kubectl get svc -n kong
+## Phase 4 — Route /hello through Kong
 
-Questions:
-  1) What is the controller pod?
-  2) What is the proxy Service?
-  3) What is the namespace separation?
+```bash
+kubectl apply -f yaml/kong_helloingress.yaml
+```
 
-Phase 4 — Expose the app through Kong with Ingress
+Two annotations/fields to understand, not memorize:
 
-Example Ingress:
+- `ingressClassName: kong` — *this* Ingress belongs to Kong (not NGINX).
+- `konghq.com/strip-path: "true"` — Kong removes `/hello` before forwarding,
+  so the app receives `/`. Apps shouldn't need to know their public prefix.
 
-Kong Ingress: https://github.com/BalericaAI/kubernetesclass/blob/main/Project5_Kong/yaml/kong_helloingress.yaml
+## How to test (works everywhere, including kind/minikube)
 
-How to test (works everywhere, including kind/minikube where the proxy
-LoadBalancer stays <pending>):
+On kind/minikube the proxy's LoadBalancer sits `<pending>` forever — that's
+normal. Port-forward instead:
 
-    kubectl -n kong port-forward svc/kong-gateway-proxy 8080:80 &
-    curl http://localhost:8080/hello
-    curl http://localhost:8080/wrongpath
+```bash
+kubectl -n kong port-forward svc/kong-gateway-proxy 8080:80 &
+curl http://localhost:8080/hello
+curl http://localhost:8080/wrongpath
+```
 
-(On a cloud cluster you can use the proxy's EXTERNAL-IP instead of the port-forward.)
+(On a cloud cluster, use the proxy Service's EXTERNAL-IP.)
 
-Expected result:
+**What you should see:**
 
-        Hello from Kong Lab 1
+```
+Hello from Kong Lab 1          <- /hello, HTTP 200
 
-/wrongpath should return Kong's own 404: "no Route matched with those values".
+{"message":"no Route matched with those values", ...}   <- /wrongpath, HTTP 404
+```
 
-KIC documentation explains that it processes Kubernetes resources marked for its ingress class and translates them into Kong configuration.
+Note *who* answered the 404: Kong itself, not the app. The request never left
+the gateway. That's the mental model clicking into place.
 
-Question Time:
+## Break it on purpose
 
-        Where is the application actually running?
-        What object exposes the Pods internally?
-        What object tells Kong how to route traffic?
-        What happens if I request /hello?
-        What happens if I request /wrongpath?
+**Failure A — wrong Service name.** Edit the Ingress backend to
+`hello-servicex`, re-apply, curl.
+*Hint: note the status code and who generates the error.*
 
-Useful Commands:
+**Failure B — wrong targetPort.** Change the Service's `targetPort: 5678` to
+`9999`, re-apply, curl.
+*Hint: compare with Failure A — who is reachable and who is not?*
 
-        kubectl get pods
-        kubectl get svc
-        kubectl get ingress
-        kubectl describe ingress hello-ingress
-        kubectl logs -n kong <kong-controller-pod>
+**Failure C — strip-path removed.**
 
-Learning Points to Remember:
+```bash
+kubectl annotate ingress hello-ingress konghq.com/strip-path-
+```
 
-        the Deployment manages Pods
-        the Service abstracts Pod access
-        the Ingress defines external routing intent
-        Kong is the gateway enforcing that routing
-        clients do not talk directly to Pods
+*Hint: curl still works! The echo app answers every path. The difference shows
+up in* `kubectl logs deploy/hello-app --tail=5` — *compare the request path the
+pod receives with and without strip-path.*
 
-Let's make some Errors and see what happens.
+Restore everything (`kubectl apply -f yaml/`) before moving on.
 
+## Useful commands
 
-Failure A — Wrong service name
-Change: name: hello-service
-To: name: hello-servicex
+```bash
+kubectl get ingress
+kubectl describe ingress hello-ingress
+kubectl logs -n kong deploy/kong-controller --tail=50
+```
 
-What happens? (Hint: curl /hello and note which component generates the error
-and its HTTP status code.)
+## Classwork
 
-Failure B — Wrong target port
-Change: targetPort: 5678
-To: targetPort: 9999
+See [`classwork.md`](classwork.md): diagram, YAML, test evidence (one success,
+one failure + explanation), reflection, and the finale — `/hello`, `/weather`,
+`/status`, all through Kong. Instructor answer key:
+[`yaml/kong_multiroutes.yaml`](yaml/kong_multiroutes.yaml) (one Ingress, three
+paths, three Services — delete `hello-ingress` first since it also claims
+`/hello`).
 
-What happens? (Hint: compare the status code with Failure A — who is reachable
-and who is not?)
+## Reflection
 
-Failure C — Wrong path expectation
-Remove the konghq.com/strip-path annotation:
-  kubectl annotate ingress hello-ingress konghq.com/strip-path-
-
-What happens? (Hint: curl still works! The echo app answers every path. Watch
-where the difference shows up:
-  kubectl logs deploy/hello-app --tail=5
-Compare the request path the pod receives with and without strip-path.)
-
+1. Why would an organization put Kong in front of services instead of exposing
+   each app directly?
+2. What happens to `/hello` requests between "Ingress applied" and "KIC
+   finished programming Kong"? What does that tell you about the controller's
+   role?
