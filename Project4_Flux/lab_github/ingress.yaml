@@ -25,4 +25,4 @@ spec:
               service:
                 name: splunk
                 port:
-                  number: 8091
+                  number: 28091

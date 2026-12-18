@@ -103,10 +103,10 @@ kubectl -n splunk-dev get pvc
 kubectl -n splunk-dev describe pod splunk-0
 
 Port-forward:
-kubectl -n splunk-dev port-forward svc/splunk 8091:8091
+kubectl -n splunk-dev port-forward svc/splunk 28091:28091
 
 Open:
-http://localhost:8091
+http://localhost:28091
 
 Login:
 user: admin
