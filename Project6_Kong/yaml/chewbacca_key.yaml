@@ -1,8 +1,11 @@
-apiVersion: configuration.konghq.com/v1
-kind: KongCredential
+# NOTE: the old `kind: KongCredential` CRD was removed from the Kong Ingress
+# Controller (KIC 2.x+). Credentials are now plain Kubernetes Secrets labeled
+# with the credential type, referenced from the KongConsumer `credentials` list.
+apiVersion: v1
+kind: Secret
 metadata:
-  name: chewbacca
-consumerRef: chewbacca
-type: key-auth
-config:
+  name: chewbacca-apikey
+  labels:
+    konghq.com/credential: key-auth
+stringData:
   key: super-secret-key

@@ -83,7 +83,7 @@ Let's verify
 
         kubectl get kongplugin
         kubectl get kongconsumer
-        kubectl get kongcredential
+        kubectl get secret chewbacca-apikey   # credentials are Secrets in modern KIC
         kubectl describe ingress hello-ingress
 
 

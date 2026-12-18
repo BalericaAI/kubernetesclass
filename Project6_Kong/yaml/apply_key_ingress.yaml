@@ -5,6 +5,7 @@ kind: Ingress
 metadata:
   name: hello-ingress
   annotations:
+    konghq.com/strip-path: "true"   # keep Lab 1 behavior
     konghq.com/plugins: key-auth-plugin
 spec:
   ingressClassName: kong

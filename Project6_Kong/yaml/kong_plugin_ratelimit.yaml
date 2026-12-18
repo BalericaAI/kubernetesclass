@@ -1,8 +1,0 @@
-apiVersion: configuration.konghq.com/v1
-kind: KongPlugin
-metadata:
-  name: my-rate-limiting-plugin
-plugin: rate-limiting
-config:
-  minute: 5
-  policy: local

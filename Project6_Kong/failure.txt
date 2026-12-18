@@ -18,7 +18,7 @@ Remove annotation: konghq.com/plugins: key-auth-plugin
 
 Failure D — Consumer Missing
 
-Delete consumer:  kubectl delete kongconsumer student-user
+Delete consumer:  kubectl delete kongconsumer chewbacca
 
    What Happens? Why? What is the correct answer?
 
