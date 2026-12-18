@@ -1,3 +1,5 @@
+#!/bin/bash
+
 echo "Waiting for LoadBalancer..."
 
 while true

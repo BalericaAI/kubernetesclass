@@ -5,5 +5,4 @@ metadata:
   namespace: security
 
   annotations:
-    iam.gke.io/gcp-service-account: \
-      prowler-sa@PROJECT_ID.iam.gserviceaccount.com
+    iam.gke.io/gcp-service-account: prowler-sa@PROJECT_ID.iam.gserviceaccount.com

@@ -1,4 +1,3 @@
-```python id="ad4g1b"
 import base64
 import json
 from datetime import datetime
@@ -29,8 +28,10 @@ vertexai.init(
     location=LOCATION
 )
 
+# NOTE: GenerativeModel() only serves Gemini models. Claude models on
+# Vertex use a different client (AnthropicVertex), so stick with Gemini here.
 model = GenerativeModel(
-    "claude-3-5-sonnet@20240620"
+    "gemini-1.5-flash"
 )
 
 # ==========================================
@@ -82,7 +83,7 @@ def analyze_cert(secret):
     return findings
 
 
-def summarize_with_claude(findings):
+def summarize_with_gemini(findings):
 
     prompt = f"""
     You are a Certificate Guardian AI agent.
@@ -133,9 +134,8 @@ for secret in secrets.items:
 
     print(json.dumps(findings, indent=2))
 
-    summary = summarize_with_claude(findings)
+    summary = summarize_with_gemini(findings)
 
-    print("\n=== CLAUDE ANALYSIS ===\n")
+    print("\n=== GEMINI ANALYSIS ===\n")
     print(summary)
     print("\n=======================\n")
-```

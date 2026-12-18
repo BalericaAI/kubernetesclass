@@ -1,3 +1,6 @@
+# NOTE: this is a HELM VALUES file, not a kubectl manifest.
+# Use it to add Datadog autodiscovery annotations to the Falco pods:
+#   helm upgrade falco falcosecurity/falco -n security -f falco-datadog-annotations.yaml --reuse-values
 podAnnotations:
   ad.datadoghq.com/falco.logs: |
     [{

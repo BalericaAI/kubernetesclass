@@ -1,4 +1,3 @@
-```python id="2mye4j"
 import json
 from datetime import datetime
 
@@ -203,4 +202,3 @@ print("\n=== AI OWASP MAPPED FINDINGS ===\n")
 for result in results:
 
     print(json.dumps(result, indent=2))
-```

@@ -9,7 +9,8 @@ WORKDIR /app
 
 COPY agent.py .
 
-RUN pip install google-genai
+# agent.py needs both: google-genai for Vertex, python-dotenv for load_dotenv()
+RUN pip install google-genai python-dotenv
 
 CMD ["python", "agent.py"]
 

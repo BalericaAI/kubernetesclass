@@ -1,4 +1,3 @@
-```python id="s4nvyx"
 import json
 from datetime import datetime
 
@@ -251,4 +250,3 @@ print("\n=== NIST MAPPED FINDINGS ===\n")
 for result in results:
 
     print(json.dumps(result, indent=2))
-```

@@ -1,3 +1,6 @@
+# NOTE: this is a HELM VALUES file, not a kubectl manifest.
+# Use it when installing Falco:
+#   helm install falco falcosecurity/falco -n security -f custom-rules.yaml
 customRules:
   custom-rules.yaml: |-
     - rule: Detect Curl Usage

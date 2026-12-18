@@ -1,4 +1,3 @@
-```python id="tb3e1s"
 import json
 from google.cloud import pubsub_v1
 
@@ -18,8 +17,10 @@ vertexai.init(
     location=LOCATION
 )
 
+# NOTE: GenerativeModel() only serves Gemini models. Claude models on
+# Vertex use a different client (AnthropicVertex), so stick with Gemini here.
 model = GenerativeModel(
-    "claude-3-5-sonnet@20240620"
+    "gemini-1.5-flash"
 )
 
 # ==========================================
@@ -82,4 +83,3 @@ print(
 )
 
 streaming_pull_future.result()
-```
