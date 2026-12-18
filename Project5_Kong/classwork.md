@@ -29,3 +29,6 @@ Make A simple traffic-flow diagram:
 
 all through Kong.
 
+(Instructor answer key: yaml/kong_multiroutes.yaml — one Ingress, three paths,
+each routed to its own Service.)
+

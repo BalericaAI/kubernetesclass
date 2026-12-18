@@ -35,7 +35,8 @@ Install via Helm:
     
     kubectl create namespace kong
     
-    helm install kong kong/ingress -n kong
+    # Pin the chart version so every student gets the same Kong (chart 0.24.0 = Kong Gateway 3.9 / KIC 3.5)
+    helm install kong kong/ingress -n kong --version 0.24.0
 
 Then verify:
     kubectl get pods -n kong
@@ -44,7 +45,7 @@ Then verify:
 Questions:
   1) What is the controller pod?
   2) What is the proxy Service?
-  3) Waht is the namespace separation?
+  3) What is the namespace separation?
 
 Phase 4 — Expose the app through Kong with Ingress
 
@@ -52,9 +53,20 @@ Example Ingress:
 
 Kong Ingress: https://github.com/BalericaAI/kubernetesclass/blob/main/Project5_Kong/yaml/kong_helloingress.yaml
 
+How to test (works everywhere, including kind/minikube where the proxy
+LoadBalancer stays <pending>):
+
+    kubectl -n kong port-forward svc/kong-gateway-proxy 8080:80 &
+    curl http://localhost:8080/hello
+    curl http://localhost:8080/wrongpath
+
+(On a cloud cluster you can use the proxy's EXTERNAL-IP instead of the port-forward.)
+
 Expected result:
 
         Hello from Kong Lab 1
+
+/wrongpath should return Kong's own 404: "no Route matched with those values".
 
 KIC documentation explains that it processes Kubernetes resources marked for its ingress class and translates them into Kong configuration.
 
@@ -89,16 +101,22 @@ Failure A — Wrong service name
 Change: name: hello-service
 To: name: hello-servicex
 
-What happens?
+What happens? (Hint: curl /hello and note which component generates the error
+and its HTTP status code.)
 
 Failure B — Wrong target port
 Change: targetPort: 5678
 To: targetPort: 9999
 
-What happens?
+What happens? (Hint: compare the status code with Failure A — who is reachable
+and who is not?)
 
 Failure C — Wrong path expectation
-Remove strip-path annotation or change path behavior.
+Remove the konghq.com/strip-path annotation:
+  kubectl annotate ingress hello-ingress konghq.com/strip-path-
 
-What Happens?
+What happens? (Hint: curl still works! The echo app answers every path. Watch
+where the difference shows up:
+  kubectl logs deploy/hello-app --tail=5
+Compare the request path the pod receives with and without strip-path.)
 
