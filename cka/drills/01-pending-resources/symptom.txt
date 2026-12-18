@@ -1,0 +1,15 @@
+TICKET #4401 — Priority: HIGH
+
+"We deployed the web frontend to drill-01 an hour ago.
+The pod never starts. It just sits there. Nothing is crashing,
+nothing is erroring. It is simply... not running."
+
+Your mission:
+  Make the web deployment in namespace drill-01 reach Running/Ready.
+
+Rules:
+  - Do NOT delete the deployment and start over. Fix it.
+  - You may edit the deployment (kubectl edit / apply / patch).
+
+Par time: 5 minutes
+Check your work:  ./malgus.sh check 01

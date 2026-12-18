@@ -1,0 +1,23 @@
+TICKET #4409 — Priority: HIGH
+
+"Platform team did 'maintenance' on the nodes last night.
+Since then, the web pod in drill-09 will not schedule.
+Describe mentions something about the pod not tolerating
+something. Nobody on the platform team is answering Slack."
+
+Your mission:
+  Get pod web in namespace drill-09 Running/Ready
+  WITHOUT removing anything from the nodes.
+
+Rules:
+  - The node configuration is intentional. It stays.
+  - Fix the POD so it is allowed through the gate.
+  - (You may delete and re-create the pod — pods are mostly
+    immutable, that's expected.)
+
+Par time: 7 minutes
+Check your work:  ./malgus.sh check 09
+
+NOTE: while this drill is active, NEW pods in other namespaces
+won't schedule either. Run this drill by itself, then reset it:
+  ./malgus.sh reset 09

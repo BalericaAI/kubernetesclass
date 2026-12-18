@@ -1,0 +1,16 @@
+TICKET #4404 — Priority: CRITICAL
+
+"The app in drill-04 starts, dies, restarts, dies again.
+Restart counter keeps climbing. The image is fine — it ran
+yesterday. Somebody changed 'a config thing' last night."
+
+Your mission:
+  Stop the crash loop. The app deployment in namespace drill-04
+  must reach Running/Ready and STAY there.
+
+Rules:
+  - The container command is correct. Do not touch it.
+  - Read the logs FIRST. The pod is telling you exactly what it wants.
+
+Par time: 8 minutes
+Check your work:  ./malgus.sh check 04

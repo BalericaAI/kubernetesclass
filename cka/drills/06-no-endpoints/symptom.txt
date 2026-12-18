@@ -1,0 +1,15 @@
+TICKET #4406 — Priority: HIGH
+
+"Pods in drill-06 are Running and healthy — both of them.
+But anything that calls http://web inside the cluster gets
+'connection refused'. The service exists. The pods exist.
+They just don't seem to know about each other."
+
+Your mission:
+  Make http://web.drill-06.svc work from inside the cluster.
+
+The one command that cracks this whole class of problem:
+  kubectl -n drill-06 get endpoints web
+
+Par time: 6 minutes
+Check your work:  ./malgus.sh check 06

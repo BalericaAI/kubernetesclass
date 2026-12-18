@@ -1,0 +1,16 @@
+TICKET #4407 — Priority: HIGH
+
+"This one is maddening. The service in drill-07 HAS endpoints.
+The pod is Running and Ready. DNS resolves. And yet every
+request to http://web times out or gets refused."
+
+Your mission:
+  Make http://web.drill-07.svc return a real HTTP 200
+  from inside the cluster.
+
+Test like an adult (don't guess):
+  kubectl -n drill-07 run tmp --rm -it --image=curlimages/curl \
+    --restart=Never -- curl -v http://web/
+
+Par time: 7 minutes
+Check your work:  ./malgus.sh check 07
