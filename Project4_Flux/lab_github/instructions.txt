@@ -21,7 +21,7 @@ I’ll assume:
 
 Part 1 — Install Flux (cluster side)
 
-kubectl apply -f https://github.com/fluxcd/flux2/releases/latest/download/install.yaml
+kubectl apply -f https://github.com/fluxcd/flux2/releases/download/v2.7.5/install.yaml
 kubectl -n flux-system get pods
 
 Expected: flux controllers running in flux-system.
@@ -103,10 +103,10 @@ kubectl -n splunk-dev get pvc
 kubectl -n splunk-dev describe pod splunk-0
 
 Port-forward:
-kubectl -n splunk-dev port-forward svc/splunk 8091:8091
+kubectl -n splunk-dev port-forward svc/splunk 28091:28091
 
 Open:
-http://localhost:8091
+http://localhost:28091
 
 Login:
 user: admin
@@ -140,7 +140,7 @@ I’ll give you both TLS modes:
 Install Ingress-NGINX (one-time, cluster)
 Apply official manifest (simple)
 
-kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/main/deploy/static/provider/cloud/deploy.yaml
+kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.15.1/deploy/static/provider/cloud/deploy.yaml
 
 Verify:
 kubectl -n ingress-nginx get pods
@@ -151,7 +151,7 @@ You should see a LoadBalancer service (cloud) or NodePort (depends on environmen
 Install cert-manager (one-time, cluster)
 Apply cert-manager manifest (includes CRDs)
 
-kubectl apply -f https://github.com/cert-manager/cert-manager/releases/latest/download/cert-manager.yaml
+kubectl apply -f https://github.com/cert-manager/cert-manager/releases/download/v1.22.0/cert-manager.yaml
 
 Verify:
 kubectl -n cert-manager get pods

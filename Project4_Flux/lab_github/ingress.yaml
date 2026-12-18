@@ -1,6 +1,28 @@
-apiVersion: cert-manager.io/v1
-kind: ClusterIssuer
+# clusters/dev/splunk/ingress.yaml
+# Lab mode: self-signed TLS (issuer.yaml must be applied too).
+# Replace splunk-dev.example.com with your domain (or keep it and use /etc/hosts locally).
+
+apiVersion: networking.k8s.io/v1
+kind: Ingress
 metadata:
-  name: selfsigned
+  name: splunk-web
+  namespace: splunk-dev
+  annotations:
+    cert-manager.io/cluster-issuer: selfsigned
 spec:
-  selfSigned: {}
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - splunk-dev.example.com
+      secretName: splunk-web-tls
+  rules:
+    - host: splunk-dev.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: splunk
+                port:
+                  number: 28091

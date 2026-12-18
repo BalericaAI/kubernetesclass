@@ -13,5 +13,5 @@ spec:
     app: splunk
   ports:
     - name: web
-      port: 8091
-      targetPort: 8091
+      port: 28091   # dev convention (prod 8091, test 18091 — see Project3 OPA lock)
+      targetPort: 8000   # Splunk Web listens on 8000 inside the container
