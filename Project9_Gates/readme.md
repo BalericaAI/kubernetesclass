@@ -8,6 +8,8 @@ Kubernetes Security Engineering | GCP / GKE
 
 > **Course status:** This README describes the target lab and the planned Gate sequence. The architecture and directory documents are the design baseline. Individual Gate instructions, implementation files and validators will be delivered progressively. Do not assume every directory, manifest or check already exists or has passed.
 
+> **How this folder maps to the target layout:** Each `project9_gateNN_*` folder in this directory is one delivered slice of the single `Project9_OPA_Runtime/` tree described in [directory.md](directory.md). The slices share the same relative structure (`gates/`, `apps/`, `policies/`, `manifests/`, `tests/`, `requirements/`) and contain no overlapping files, so you assemble your working root by copying each delivered slice into one project directory as it arrives. Run all commands from that assembled root — later Gates build on earlier Gates' files (for example, Gate 08's image build copies Gate 07's `apps/pep/pep/` and `requirements/routes.json`).
+
 ---
 
 ## 1. The problem we are going to solve
