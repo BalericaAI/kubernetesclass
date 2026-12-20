@@ -1,0 +1,7 @@
+{
+  "gate11_run_id": "REPLACE_ACCEPTED_GATE11_FINAL_RUN_ID",
+  "gate11_manifest_sha256": "REPLACE_INDEPENDENTLY_REVIEWED_SHA256_OF_GATE11_MANIFEST",
+  "gate11_acceptance_ref": "REPLACE_INSTRUCTOR_REVIEW_REFERENCE",
+  "disposable_lab_review_ref": "REPLACE_INSTRUCTOR_REVIEW_OF_EXCLUSIVE_DISPOSABLE_LAB_AND_RECOVERY",
+  "approved_isolated_lab": true
+}

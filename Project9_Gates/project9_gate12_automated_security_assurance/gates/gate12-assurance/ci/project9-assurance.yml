@@ -1,0 +1,56 @@
+# Template: copy to repository-root .github/workflows/project9-assurance.yml
+# if Project9 occupies the repository root; otherwise adjust working-directory
+# and artifact path to the actual Project9 subdirectory. Review action pins.
+name: Project 9 offline security assurance
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline-assurance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      # Repo variables (not secrets) set by instructor from approved release.
+      OPA_VERSION: ${{ vars.PROJECT9_OPA_VERSION }}
+      OPA_SHA256: ${{ vars.PROJECT9_OPA_LINUX_AMD64_STATIC_SHA256 }}
+    steps:
+      - name: Checkout read-only
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify and install approved OPA
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$OPA_VERSION" =~ ^1\.[0-9]+\.[0-9]+$ ]]
+          [[ "$OPA_SHA256" =~ ^[a-f0-9]{64}$ ]]
+          mkdir -p "$RUNNER_TEMP/project9-bin"
+          curl --proto '=https' --tlsv1.2 --fail --show-error --location \
+            --max-time 120 -o "$RUNNER_TEMP/project9-bin/opa" \
+            "https://github.com/open-policy-agent/opa/releases/download/v${OPA_VERSION}/opa_linux_amd64_static"
+          printf '%s  %s\n' "$OPA_SHA256" "$RUNNER_TEMP/project9-bin/opa" | sha256sum -c -
+          chmod 0555 "$RUNNER_TEMP/project9-bin/opa"
+          printf '%s\n' "$RUNNER_TEMP/project9-bin" >> "$GITHUB_PATH"
+      - name: Install reviewed lab dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv .venv
+          .venv/bin/python -m pip install -r apps/pep/requirements-test.txt -r apps/kingdoms/requirements.txt -r apps/intelligence/requirements.gate11.txt
+          .venv/bin/python -m pip check
+      - name: Deterministic offline assurance
+        shell: bash
+        run: |
+          set -euo pipefail
+          .venv/bin/python tests/assurance/all_gates_checker.py --phase offline --offline-opa-version "$OPA_VERSION"
+      - name: Retain offline-only results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: project9-offline-assurance
+          path: evidence/gate12-offline-*/
+          if-no-files-found: warn
+          retention-days: 14

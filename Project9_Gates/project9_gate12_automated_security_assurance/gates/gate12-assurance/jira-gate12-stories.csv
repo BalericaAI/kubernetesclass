@@ -1,0 +1,8 @@
+Issue Type,Summary,Description,Parent,Labels
+Story,G12-S01 Freeze reviewed assurance scope and evidence chain,"Verify Gate 01–11 acceptance, independent manifest hash, exact source/config/plan, exclusive lab and explicit consent.",KONG-13,project9 gate12 security
+Story,G12-S02 Implement modular deterministic checks,"Ten invariants, stable checks, strict Pydantic, PASS/FAIL/INCONCLUSIVE; incomplete mandatory proof blocks.",KONG-13,project9 gate12 security
+Story,G12-S03 Re-run authorization and TLS regression,"58/40/58 HTTP scenarios, 18 receipts each, 45/40/45 traces; upstream TLS and OPA management denials.",KONG-13,project9 gate12 security
+Story,G12-S04 Verify isolation and drift,"Fresh 20-case CNI matrix and positive controls, precise policy/selector/UID inventory, explicit opt-in probes.",KONG-13,project9 gate12 security
+Story,G12-S05 Verify persistence and controlled recovery,"Prior Gate 08 fail-closed evidence and local malformed-response tests; replacement observer, same PVC/store and retained hashes; cleanup.",KONG-13,project9 gate12 security
+Story,G12-S06 Publish local-only CI and evidence reports,"Pinned OPA, no cloud credentials, JSON/Markdown/JUnit/checksums, trusted manifest digest and actual counts.",KONG-13,project9 gate12 security
+Story,G12-S07 Complete final acceptance and SpeechOPS,"All linked phases pass; reviewed evidence, final signoff, ≥80/100 with no critical misconceptions, limitations and teardown.",KONG-13,project9 gate12 security
