@@ -1,0 +1,10 @@
+{
+  "gate02_run_id": "REPLACE_PASSING_GATE02_FINAL_RUN_ID",
+  "gate02_acceptance_ref": "REPLACE_INSTRUCTOR_APPROVAL_REFERENCE",
+  "kong_review_ref": "REPLACE_KIC3_GATEWAY_VERSION_TLS_AND_EXPOSURE_REVIEW",
+  "ingress_class": "kong",
+  "hostname": "gate03-student.lab.example",
+  "ca_file": "build/gate03-ca.pem",
+  "ca_sha256": "REPLACE_APPROVED_CA_FILE_SHA256",
+  "local_https_port": 18443
+}
