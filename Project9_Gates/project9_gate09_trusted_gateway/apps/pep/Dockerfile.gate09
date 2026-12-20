@@ -1,0 +1,12 @@
+ARG PYTHON_BASE_IMAGE
+FROM ${PYTHON_BASE_IMAGE}
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
+WORKDIR /app
+COPY apps/pep/requirements.txt apps/pep/gate08-requirements.txt ./
+RUN python -m pip install --no-cache-dir -r gate08-requirements.txt && python -m pip check
+COPY apps/pep/pep/ ./pep/
+COPY requirements/routes.json ./routes.json
+COPY apps/pep/gate08/__init__.py apps/pep/gate08/transport.py ./gate08/
+COPY apps/pep/gate09/__init__.py apps/pep/gate09/runtime.py ./gate09/
+USER 65532:65532
+ENTRYPOINT ["python","-m","gate09.runtime"]

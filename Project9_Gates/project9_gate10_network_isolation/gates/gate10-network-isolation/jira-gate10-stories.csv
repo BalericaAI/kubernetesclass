@@ -1,0 +1,8 @@
+Issue Type,Summary,Description,Parent,Labels
+Story,"G10-S01 Review CNI, namespaces and approved traffic paths","Accepted Gate 09, supported CNI, exact Kong and workload selectors, standard DNS, dedicated namespaces, preflight PASS and human approval.",KONG-11,project9 gate10 security
+Story,G10-S02 Implement default deny and exact application policies,"Four default-deny, seven directional application rules, one DNS rule, paired ingress/egress, no broad peers, twelve total.",KONG-11,project9 gate10 security
+Story,G10-S03 Establish independent network baseline,"Tokenless Chopper/rogue-ops probes, all twenty paths reachable before policy install, same healthy approved targets.",KONG-11,project9 gate10 security
+Story,G10-S04 Install and prove network isolation,"Twelve live policies, four allowed and sixteen blocked logical cases, Service and Pod IPs, no unexpected additive policy.",KONG-11,project9 gate10 security
+Story,G10-S05 Preserve application and OPA protections,"Forty edge authorization checks, eighteen receipts, required DNS and nine OPA admin GET denials, stable runtime.",KONG-11,project9 gate10 security
+Story,G10-S06 Retain evidence and complete cleanup,"JSON/Markdown/JUnit/SHA256, approved phase chain, no unexpected events, remove only temporary probes and retain policies.",KONG-11,project9 gate10 security
+Story,G10-S07 Complete SpeechOPS and Gate 11 handoff,"≥80 without critical misconceptions; distinguish CNI/RBAC/authorization, explain scope and limits, reviewer approves.",KONG-11,project9 gate10 security

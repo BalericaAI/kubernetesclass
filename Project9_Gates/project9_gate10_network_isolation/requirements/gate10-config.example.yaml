@@ -1,0 +1,7 @@
+{
+  "gate09_run_id": "REPLACE_ACCEPTED_GATE09_FINAL_RUN_ID",
+  "gate09_acceptance_ref": "REPLACE_INSTRUCTOR_APPROVAL",
+  "network_review_ref": "REPLACE_EXCLUSIVE_NAMESPACE_CNI_KONG_SELECTOR_AND_RBAC_REVIEW",
+  "kong_selector": {"app.kubernetes.io/name": "REPLACE_WITH_EXACT_LIVE_KONG_SERVICE_SELECTOR"},
+  "dns_review_ref": "REPLACE_STANDARD_KUBE_DNS_REVIEW"
+}

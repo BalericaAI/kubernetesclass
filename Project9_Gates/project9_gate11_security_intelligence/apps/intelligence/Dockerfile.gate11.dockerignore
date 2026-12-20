@@ -1,0 +1,12 @@
+**
+!apps/
+!apps/intelligence/
+!apps/intelligence/requirements.gate11.txt
+!apps/intelligence/gate11/
+!apps/intelligence/gate11/*.py
+!apps/intelligence/Dockerfile.gate11
+!apps/pep/
+!apps/pep/pep/
+!apps/pep/pep/__init__.py
+!apps/pep/pep/schemas.py
+!apps/pep/pep/telemetry.py

@@ -1,0 +1,31 @@
+Issue Type,Summary,Description,Parent,Labels
+Story,Gate 08 — Publish atomic OPA decision and revision envelope,"Project 9 — Distributed Authorization
+
+Acceptance criteria: New immutable release preserves IAM v3 and original policies. Exact authenticated POST document returns Boolean, revision, trace; strict compile and Gate 06 plus new envelope/API regression pass.
+
+Instructor approval required.",KONG-9,"project9,gate08"
+Story,Gate 08 — Implement bounded HTTPX policy and backend adapters,"Project 9 — Distributed Authorization
+
+Acceptance criteria: Reusable clients, pinned trust root and hostname, fixed routes, bounded timeouts and size, no proxy/redirect/retry/cache; malformed or wrong revision fails closed, receipts independently validated.
+
+Instructor approval required.",KONG-9,"project9,gate08"
+Story,Gate 08 — Upgrade private locked PEP and scoped credential,"Project 9 — Distributed Authorization
+
+Acceptance criteria: Distinct reviewed runtime and probe image digests; no test module in runtime image. Tokenless hardened Pods; private ClusterIP, scoped immutable secret. Spoofed identity rejected.
+
+Instructor approval required.",KONG-9,"project9,gate08"
+Story,Gate 08 — Prove distributed authorization against real services,"Project 9 — Distributed Authorization
+
+Acceptance criteria: Baseline 40 cases: exactly 18 permitted with one matching receipt each; 22 denied with zero dispatch. Independent trace and Pod UID correlation.
+
+Instructor approval required.",KONG-9,"project9,gate08"
+Story,Gate 08 — Exercise approved OPA outage and recovery,"Project 9 — Distributed Authorization
+
+Acceptance criteria: Isolated, approved stopped-PDP exercise: zero endpoints, four 503 and no dispatch; restore two replicas, four successful reads and correlated receipts.
+
+Instructor approval required.",KONG-9,"project9,gate08"
+Story,"Gate 08 — Validate delivery, controlled k6 smoke and SpeechOPS","Project 9 — Distributed Authorization
+
+Acceptance criteria: Sequential evidence PASS, report and SHA-256 integrity, instructor approval, bounded optional locked-service smoke and controlled cleanup. Explain availability vs security.
+
+Instructor approval required.",KONG-9,"project9,gate08"

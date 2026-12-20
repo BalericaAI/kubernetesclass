@@ -1,0 +1,10 @@
+ARG PYTHON_BASE_IMAGE
+FROM ${PYTHON_BASE_IMAGE}
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+WORKDIR /app
+COPY apps/intelligence/requirements.gate11.txt ./requirements.txt
+RUN python -m pip install --no-cache-dir -r requirements.txt && python -m pip check
+COPY apps/pep/pep/__init__.py apps/pep/pep/schemas.py apps/pep/pep/telemetry.py ./pep/
+COPY apps/intelligence/gate11/ ./gate11/
+USER 65532:65532
+ENTRYPOINT ["python","-m","gate11.collector"]

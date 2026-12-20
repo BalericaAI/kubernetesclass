@@ -1,0 +1,15 @@
+ARG PYTHON_BASE_IMAGE
+FROM ${PYTHON_BASE_IMAGE} AS common
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
+WORKDIR /app
+COPY apps/pep/requirements.txt apps/pep/gate08-requirements.txt ./
+RUN python -m pip install --no-cache-dir -r gate08-requirements.txt && python -m pip check
+COPY apps/pep/pep/ ./pep/
+COPY requirements/routes.json ./routes.json
+COPY apps/pep/gate08/__init__.py apps/pep/gate08/transport.py apps/pep/gate08/runtime.py ./gate08/
+USER 65532:65532
+FROM common AS runtime
+ENTRYPOINT ["python","-m","gate08.runtime"]
+FROM common AS probe
+COPY apps/pep/gate08/live_probe.py ./gate08/live_probe.py
+ENTRYPOINT ["python","-m","gate08.live_probe"]

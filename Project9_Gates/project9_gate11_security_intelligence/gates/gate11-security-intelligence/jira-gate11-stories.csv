@@ -1,0 +1,8 @@
+Issue Type,Summary,Description,Parent,Labels
+Story,G11-S01 Review scope and evidence contracts,"Accepted Gate 10 chain; separate live, historical and synthetic provenance; storage and API/RBAC review; preflight PASS.",KONG-12,project9 gate11 security
+Story,G11-S02 Build the verified read-only collector,"Exact named-Pod GET and pods/log, short-lived token, TLS, no listener or mutation; reject changed source UID and degraded data.",KONG-12,project9 gate11 security
+Story,G11-S03 Persist deduplicated telemetry,"Single PVC writer, bounded SQLite, checksums, config binding, atomic snapshots and explicit capacity behavior.",KONG-12,project9 gate11 security
+Story,G11-S04 Correlate security signals,"Deterministic trace, revision and receipt matching; demonstrate deny, spoof, outage, bypass, drift and gaps with correct provenance.",KONG-12,project9 gate11 security
+Story,G11-S05 Validate live telemetry through Kong,"Five Chopper requests, two receipts and three denials, independent proof, sampled negative RBAC, intact Gate 10.",KONG-12,project9 gate11 security
+Story,G11-S06 Demonstrate evidence resilience,"Approved replacement observer Pod; same PVC and store, original hashes retained, repeat replay and final PASS.",KONG-12,project9 gate11 security
+Story,G11-S07 Govern advisory and complete SpeechOPS,"Optional bounded Pydantic/LangGraph/Vertex advisory only; no actions; reviewed evidence, at least 80/100 and Gate 12 handoff.",KONG-12,project9 gate11 security

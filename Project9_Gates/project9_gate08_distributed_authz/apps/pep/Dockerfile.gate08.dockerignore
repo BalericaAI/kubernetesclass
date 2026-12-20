@@ -1,0 +1,12 @@
+**
+!apps/
+!apps/pep/
+!apps/pep/requirements.txt
+!apps/pep/gate08-requirements.txt
+!apps/pep/pep/
+!apps/pep/pep/*.py
+!apps/pep/gate08/
+!apps/pep/gate08/*.py
+!requirements/
+!requirements/routes.json
+!apps/pep/Dockerfile.gate08

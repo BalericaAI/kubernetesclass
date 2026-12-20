@@ -1,0 +1,12 @@
+{
+  "gate08_run_id": "REPLACE_ACCEPTED_GATE08_FINAL_RUN",
+  "gate08_acceptance_ref": "REPLACE_INSTRUCTOR_APPROVAL",
+  "runtime_image": "REPLACE_GATE09_IMAGE_AT_SHA256",
+  "source_sha256": "REPLACE_REVIEWED_SOURCE_SHA256",
+  "kic_review_ref": "REPLACE_KIC_3_4_PLUS_GATEWAY_UPSTREAM_TLS_AND_ISOLATION_REVIEW",
+  "upstream_hostname": "pep-service.ops.svc.cluster.local",
+  "server_ca_sha256": "REPLACE_PEP_SERVER_CA_SHA256",
+  "client_ca_sha256": "REPLACE_DEDICATED_KONG_CLIENT_CA_SHA256",
+  "tls_dir": "build/gate09-tls",
+  "local_pep_port": 18445
+}
