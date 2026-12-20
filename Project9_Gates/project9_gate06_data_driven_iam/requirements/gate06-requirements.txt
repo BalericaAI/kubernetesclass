@@ -1,0 +1,3 @@
+# Use an instructor-reviewed exact Pydantic v2 version and locked transitive
+# dependencies for production. Lab compatibility range:
+pydantic>=2.10,<3

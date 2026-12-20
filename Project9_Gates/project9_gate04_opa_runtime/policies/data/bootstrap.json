@@ -1,0 +1,6 @@
+{
+  "kingdoms_bootstrap": {
+    "schema_version": "1",
+    "stage": "gate04-bootstrap-deny-all"
+  }
+}

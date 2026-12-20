@@ -1,0 +1,11 @@
+{
+  "gate03_run_id": "REPLACE_ACCEPTED_GATE03_FINAL_RUN_ID",
+  "gate03_acceptance_ref": "REPLACE_INSTRUCTOR_APPROVAL_REFERENCE",
+  "opa_image": "REPLACE_REVIEWED_OPA_1X_IMAGE_AT_SHA256_DIGEST",
+  "opa_version": "REPLACE_EXACT_OPA_1X_Y_Z_VERSION",
+  "opa_review_ref": "REPLACE_IMAGE_RELEASE_TLS_RBAC_REVIEW",
+  "ca_file": "build/gate04-ca.pem",
+  "ca_sha256": "REPLACE_APPROVED_CA_SHA256",
+  "local_https_port": 18444,
+  "maximum_probe_age_minutes": 60
+}

@@ -1,0 +1,9 @@
+**
+!apps/
+!apps/pep/
+!apps/pep/requirements.txt
+!apps/pep/pep/
+!apps/pep/pep/*.py
+!requirements/
+!requirements/routes.json
+!apps/pep/Dockerfile

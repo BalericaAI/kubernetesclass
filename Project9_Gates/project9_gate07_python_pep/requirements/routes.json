@@ -1,0 +1,95 @@
+{
+  "schema_version": "1",
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/falcon/read",
+      "resource": "falcon",
+      "operation": "read",
+      "backend_service": "falcon-service",
+      "backend_port": 12000,
+      "backend_path": "/read"
+    },
+    {
+      "method": "GET",
+      "path": "/falcon/status",
+      "resource": "falcon",
+      "operation": "status",
+      "backend_service": "falcon-service",
+      "backend_port": 12000,
+      "backend_path": "/status"
+    },
+    {
+      "method": "POST",
+      "path": "/falcon/write",
+      "resource": "falcon",
+      "operation": "write",
+      "backend_service": "falcon-service",
+      "backend_port": 12000,
+      "backend_path": "/write"
+    },
+    {
+      "method": "POST",
+      "path": "/falcon/restart",
+      "resource": "falcon",
+      "operation": "restart",
+      "backend_service": "falcon-service",
+      "backend_port": 12000,
+      "backend_path": "/restart"
+    },
+    {
+      "method": "DELETE",
+      "path": "/falcon/delete",
+      "resource": "falcon",
+      "operation": "delete",
+      "backend_service": "falcon-service",
+      "backend_port": 12000,
+      "backend_path": "/delete"
+    },
+    {
+      "method": "GET",
+      "path": "/lindworm/read",
+      "resource": "lindworm",
+      "operation": "read",
+      "backend_service": "lindworm-service",
+      "backend_port": 3653,
+      "backend_path": "/read"
+    },
+    {
+      "method": "GET",
+      "path": "/lindworm/status",
+      "resource": "lindworm",
+      "operation": "status",
+      "backend_service": "lindworm-service",
+      "backend_port": 3653,
+      "backend_path": "/status"
+    },
+    {
+      "method": "POST",
+      "path": "/lindworm/write",
+      "resource": "lindworm",
+      "operation": "write",
+      "backend_service": "lindworm-service",
+      "backend_port": 3653,
+      "backend_path": "/write"
+    },
+    {
+      "method": "POST",
+      "path": "/lindworm/restart",
+      "resource": "lindworm",
+      "operation": "restart",
+      "backend_service": "lindworm-service",
+      "backend_port": 3653,
+      "backend_path": "/restart"
+    },
+    {
+      "method": "DELETE",
+      "path": "/lindworm/delete",
+      "resource": "lindworm",
+      "operation": "delete",
+      "backend_service": "lindworm-service",
+      "backend_port": 3653,
+      "backend_path": "/delete"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "1",
+  "data_version": 3,
+  "bindings": {
+    "chewbacca": {
+      "falcon": "operator"
+    },
+    "darth-malgus": {
+      "lindworm": "operator"
+    },
+    "hk-47": {
+      "falcon": "auditor",
+      "lindworm": "auditor"
+    },
+    "chopper": {
+      "falcon": "operator",
+      "lindworm": "auditor"
+    }
+  }
+}
