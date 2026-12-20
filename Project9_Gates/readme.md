@@ -8,7 +8,38 @@ Kubernetes Security Engineering | GCP / GKE
 
 > **Course status:** This README describes the target lab and the planned Gate sequence. The architecture and directory documents are the design baseline. Individual Gate instructions, implementation files and validators will be delivered progressively. Do not assume every directory, manifest or check already exists or has passed.
 
-> **How this folder maps to the target layout:** Each `project9_gateNN_*` folder in this directory is one delivered slice of the single `Project9_OPA_Runtime/` tree described in [directory.md](directory.md). The slices share the same relative structure (`gates/`, `apps/`, `policies/`, `manifests/`, `tests/`, `requirements/`) and contain no overlapping files, so you assemble your working root by copying each delivered slice into one project directory as it arrives. Run all commands from that assembled root — later Gates build on earlier Gates' files (for example, Gate 08's image build copies Gate 07's `apps/pep/pep/` and `requirements/routes.json`).
+> **How this folder maps to the target layout:** Each `project9_gateNN_*` folder in this directory is one delivered slice of the single `Project9_OPA_Runtime/` tree described in [directory.md](directory.md). The slices share the same relative structure (`gates/`, `apps/`, `policies/`, `manifests/`, `tests/`, `requirements/`) and contain no overlapping files, so you assemble your working root by copying each delivered slice into one project directory. Run all commands from that assembled root — later Gates build on earlier Gates' files (for example, Gate 08's image build copies Gate 07's `apps/pep/pep/` and `requirements/routes.json`).
+
+## 0. Assemble your working directory first
+
+You cloned the class repository; now build your working project root from the delivered Gate slices. Do this **once, before Gate 01**, from the directory that contains your clone (Git Bash on Windows, any shell on macOS/Linux):
+
+```bash
+git clone https://github.com/BalericaAI/kubernetesclass.git
+mkdir Project9_OPA_Runtime
+
+cd kubernetesclass/Project9_Gates
+for d in project9_gate*/; do
+  cp -r "${d}." ../../Project9_OPA_Runtime/
+done
+cp readme.md architecture.md directory.md threat-model.md ../../Project9_OPA_Runtime/
+cd ../../Project9_OPA_Runtime
+```
+
+Now confirm the assembly before doing anything else:
+
+```bash
+pwd                       # .../Project9_OPA_Runtime
+ls                        # apps/ gates/ manifests/ policies/ requirements/ tests/ + the four documents
+ls gates                  # gate01-environment ... gate12-assurance (all twelve)
+ls apps/pep/pep           # the shared PEP package delivered by Gate 07
+```
+
+Three rules about the assembled root:
+
+- **Work only in `Project9_OPA_Runtime/`.** The clone under `kubernetesclass/Project9_Gates/` is the pristine course delivery; don't edit it. If you ever need a clean copy of a file, it is there.
+- **Copy order does not matter.** The slices contain no overlapping files (each file is owned by exactly one Gate), so the loop is safe to re-run after a `git pull` picks up newly delivered Gates.
+- **Your local-only files stay out of Git.** `requirements/lab-config.local.yaml`, `build/`, credentials and evidence exports are created inside the assembled root during the Gates; never copy them back into the clone or commit them.
 
 ---
 
