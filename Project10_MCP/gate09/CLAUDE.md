@@ -1,0 +1,3 @@
+# Claude Code working rules — Gate09
+
+This is source-first classroom work. Use plan mode and source review. Operate only on source/test fixtures in this gate. Never read credential folders, actual local configs, private keys, certificate directories, live reports or token logs. No kubectl/gcloud/terraform/bao/docker commands or network calls. Never alter preceding gates, mark a gate PASS, falsify evidence or relax allow/deny expectations. All cloud and cluster operations are explicitly performed by the authorized human. Approval settings are a guardrail, not a sandbox; enforce filesystem and network restrictions independently. Review changes and run local unit tests only.
