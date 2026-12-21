@@ -1,0 +1,6 @@
+# Final handoff and cleanup
+
+1. Verify final JSON + SHA256 and stage/source report hashes; review signoff.json + sidecar. Preserve failed and inconclusive attempts as well. Export the approved sanitized report, summary, SpeechOPS score and signoff to restricted instructor-controlled storage. Retain for one year for this lab, subject to local policy. In Jira attach only reviewed sanitized summaries.
+2. Gate10 assessment Jobs and temporary enrollment should already be removed using Gate10 cleanup after capture. Remove remaining Gate11 exercise Jobs/PVC only via Gate11 cleanup.md after instructor approval; review PVC reclaim policy and checkpoint costs. Do not delete shared CA, policy or namespaces. Gate12 deploys no objects, so it has no resources to remove.
+3. If training environment is no longer required, execute earlier infrastructure's approved Terraform teardown separately, with correct remote state/account, reviewed plan and instructor permission. Never add a blanket cluster delete to the validator. Confirm disk/registry/cluster charges and cloud project ownership.
+4. Keep final report as time-bounded acceptance, not a statement of current health after teardown or certificate expiry. Jira states change manually after actual review; no automated close.

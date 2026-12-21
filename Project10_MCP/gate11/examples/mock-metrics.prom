@@ -1,0 +1,10 @@
+# TYPE p10_gate11_signal gauge
+p10_gate11_signal{signal="tls_rejections",scope="synthetic_incident"} 9
+p10_gate11_signal{signal="oauth_rejections",scope="synthetic_incident"} 12
+p10_gate11_signal{signal="policy_denials",scope="synthetic_incident"} 4
+p10_gate11_signal{signal="pdp_unavailable",scope="synthetic_incident"} 2
+p10_gate11_signal{signal="unexpected_dispatch",scope="synthetic_incident"} 1
+# TYPE p10_gate11_provider_attempts gauge
+p10_gate11_provider_attempts 5
+# TYPE p10_gate11_execution_authorized gauge
+p10_gate11_execution_authorized 0

@@ -1,0 +1,46 @@
+{
+  "aws": "NOT_TESTED",
+  "checks": [
+    {
+      "detail": "Gate12 regression suite passed",
+      "id": "assurance-unit-tests",
+      "scope": "mock",
+      "status": "PASS"
+    },
+    {
+      "detail": "29 fixture cases, 27 zero-dispatch negatives, 2 positive",
+      "id": "gate10-fixture-negative-tests",
+      "scope": "mock",
+      "status": "PASS"
+    },
+    {
+      "detail": "Gate11 real framework unit/fault/review tests, synthetic provider",
+      "id": "gate11-provider-faults-and-recovery",
+      "scope": "mock",
+      "status": "PASS"
+    }
+  ],
+  "children": {
+    "10": "7889a4c3d6ab6034dc780cf5beb9b40dde3fa3d04f13164cae0a7d8204e42788",
+    "11": "dc2b10c6f7da616d1fbe33ce4afebcab74e56cabe382a483e1c7361f7b035add"
+  },
+  "code_sha256": "021203a7321f0972b34c4183a492a88eef1ab0207e4c23a66271bc0cead127a3",
+  "counts": {
+    "FAIL": 0,
+    "INCONCLUSIVE": 0,
+    "PASS": 3
+  },
+  "gate": "12",
+  "human_signoff": "PENDING",
+  "phase": "mock",
+  "project": "Project10",
+  "residuals": [
+    "R01 \u2014 earlier live controls are historical, not continuously monitored",
+    "R02 \u2014 SHA256 and local receipts are not signed or tamper-proof audit records",
+    "R03 \u2014 no production availability/HA, universal authorization, or inherited IAM certification",
+    "R04 \u2014 no live model adversarial testing, RAG, supply-chain or volumetric DDoS assurance",
+    "R05 \u2014 AWS/EKS/Bedrock parity is NOT_TESTED; no automated remediation or notifications"
+  ],
+  "status": "PASS",
+  "timestamp": "2026-12-21T07:33:06.372161+00:00"
+}

@@ -1,0 +1,2 @@
+# Gate12 itself uses Python 3.12 standard library only.
+# Install Gate10 and Gate11 requirements separately in their existing venvs.

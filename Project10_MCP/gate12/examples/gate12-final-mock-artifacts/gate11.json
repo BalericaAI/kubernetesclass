@@ -1,0 +1,135 @@
+{
+  "project": "Project10",
+  "gate": "11",
+  "phase": "mock",
+  "status": "PASS",
+  "timestamp": "2026-12-21T07:33:05.893104+00:00",
+  "config_sha256": "b48c06a2157d709dfa8e8958de23c7755a3c7dbf2c6b628f628b02307ad1c386",
+  "gate10_evidence_sha256": null,
+  "facts": {
+    "provider": "mock",
+    "execution_authorized": false
+  },
+  "checks": [
+    {
+      "check": "unit-tests",
+      "status": "PASS",
+      "detail": "Actual CrewAI and LangGraph with local provider fixtures"
+    },
+    {
+      "check": "mock-review",
+      "status": "PASS",
+      "detail": "Synthetic incident analyzed and reviewed across reopened checkpoint"
+    }
+  ],
+  "analysis": {
+    "run_id": "000000000001",
+    "binding": "b48c06a2157d709dfa8e8958de23c7755a3c7dbf2c6b628f628b02307ad1c386",
+    "evidence_sha256": "04b8295b690912878f66b8d941ac5b1d88a71248fb9f32c58d00bcde924b617d",
+    "source": "synthetic_incident",
+    "source_verdict": "TEST_ONLY",
+    "provider": "mock",
+    "model_id": "fixture",
+    "severity": "CRITICAL",
+    "assessments": [
+      {
+        "role": "certificate",
+        "status": "ok",
+        "choices": [
+          {
+            "code": "inspect_tls_rejections",
+            "evidence_ids": [
+              "E10"
+            ]
+          },
+          {
+            "code": "correlate_tls_oauth",
+            "evidence_ids": [
+              "E10",
+              "E11"
+            ]
+          }
+        ]
+      },
+      {
+        "role": "gateway",
+        "status": "ok",
+        "choices": [
+          {
+            "code": "review_dependency_response",
+            "evidence_ids": [
+              "E13"
+            ]
+          },
+          {
+            "code": "inspect_gateway_denials",
+            "evidence_ids": [
+              "E10",
+              "E11"
+            ]
+          }
+        ]
+      },
+      {
+        "role": "mcp",
+        "status": "ok",
+        "choices": [
+          {
+            "code": "review_authentication_failure",
+            "evidence_ids": [
+              "E11"
+            ]
+          },
+          {
+            "code": "escalate_dispatch_anomaly",
+            "evidence_ids": [
+              "E14",
+              "E12"
+            ]
+          }
+        ]
+      },
+      {
+        "role": "risk",
+        "status": "ok",
+        "choices": [
+          {
+            "code": "prioritize_dispatch_anomaly",
+            "evidence_ids": [
+              "E14"
+            ]
+          },
+          {
+            "code": "prioritize_availability",
+            "evidence_ids": [
+              "E13"
+            ]
+          }
+        ]
+      },
+      {
+        "role": "remediation",
+        "status": "ok",
+        "choices": [
+          {
+            "code": "propose_incident_triage",
+            "evidence_ids": [
+              "E14",
+              "E12"
+            ]
+          },
+          {
+            "code": "propose_dependency_review",
+            "evidence_ids": [
+              "E13",
+              "E11"
+            ]
+          }
+        ]
+      }
+    ],
+    "provider_attempts": 5,
+    "status": "ACKNOWLEDGED",
+    "execution_authorized": false
+  }
+}

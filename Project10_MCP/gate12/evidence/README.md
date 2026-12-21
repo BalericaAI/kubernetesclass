@@ -1,0 +1,3 @@
+# Evidence
+Local output only. Use new report/session paths for every attempt. Keep exact JSON bytes and SHA256 sidecars; previous gates require the canonical live.json names. Gate12 writes mock JSON/MD/XML/HTML and child reports in mock-artifacts, then separate session.json, Gate10 and Gate11 replay/capture reports and sidecars, final JSON/MD/XML/HTML, and a separate human approval record.
+Protect these internal security/topology records. Source reports or evidence may contain internal identifiers. Never store private keys, tokens, actual enrollment, raw HTTP prompts or Secrets here. A hash is not a signature. The examples are mock-only.

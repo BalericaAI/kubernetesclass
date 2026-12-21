@@ -1,0 +1,603 @@
+{
+  "project": "Project10",
+  "gate": "10",
+  "phase": "fixture",
+  "status": "PASS",
+  "timestamp": "2026-12-21T07:32:56.485738+00:00",
+  "scope": "ASGI fixture, no live TLS/SDK/OPA",
+  "config_sha256": "fb553dee2d831a3b52c124f49f95d20df04ff9e345283fb22d927b3046aa5576",
+  "gate09_evidence_sha256": null,
+  "threat_register_sha256": "fb553dee2d831a3b52c124f49f95d20df04ff9e345283fb22d927b3046aa5576",
+  "facts": {},
+  "fixture_cases": [
+    {
+      "id": "F01",
+      "layer": "policy",
+      "expected_reason": "explicit_grant",
+      "observed_reason": "explicit_grant",
+      "adapter_status": 200,
+      "backend_calls": 1,
+      "events": [
+        "edge_certificate_verified",
+        "oauth_decision",
+        "policy_decision",
+        "policy_dispatch",
+        "tool_dispatch",
+        "backend_operation",
+        "tool_decision",
+        "policy_receipt",
+        "upstream_request"
+      ],
+      "request_id": "a4f622de19f04e749afe5d80a505d43e",
+      "status": "PASS"
+    },
+    {
+      "id": "F02",
+      "layer": "edge",
+      "expected_reason": "unapproved_peer",
+      "observed_reason": "unapproved_peer",
+      "adapter_status": 403,
+      "backend_calls": 0,
+      "events": [
+        "edge_certificate_reject"
+      ],
+      "request_id": "3da6d3387e044b11af27ffe047a1a0b2",
+      "status": "PASS"
+    },
+    {
+      "id": "F03",
+      "layer": "edge",
+      "expected_reason": "unapproved_peer",
+      "observed_reason": "unapproved_peer",
+      "adapter_status": 403,
+      "backend_calls": 0,
+      "events": [
+        "edge_certificate_reject"
+      ],
+      "request_id": "fd957103e73f4419b2af71c14b416479",
+      "status": "PASS"
+    },
+    {
+      "id": "F04",
+      "layer": "edge",
+      "expected_reason": "unapproved_peer",
+      "observed_reason": "unapproved_peer",
+      "adapter_status": 403,
+      "backend_calls": 0,
+      "events": [
+        "edge_certificate_reject"
+      ],
+      "request_id": "ab49426253304d389efab8c380ff8b22",
+      "status": "PASS"
+    },
+    {
+      "id": "F05",
+      "layer": "edge",
+      "expected_reason": "invalid_edge_certificate",
+      "observed_reason": "invalid_edge_certificate",
+      "adapter_status": 403,
+      "backend_calls": 0,
+      "events": [
+        "edge_certificate_reject"
+      ],
+      "request_id": "6bcfd62b267443ad85a7915dd88dfa8d",
+      "status": "PASS"
+    },
+    {
+      "id": "F06",
+      "layer": "edge",
+      "expected_reason": "invalid_forwarding",
+      "observed_reason": "invalid_forwarding",
+      "adapter_status": 403,
+      "backend_calls": 0,
+      "events": [
+        "edge_certificate_reject"
+      ],
+      "request_id": "03bb901304d941159e50865b395a8dbf",
+      "status": "PASS"
+    },
+    {
+      "id": "F07",
+      "layer": "edge",
+      "expected_reason": "invalid_forwarding",
+      "observed_reason": "invalid_forwarding",
+      "adapter_status": 403,
+      "backend_calls": 0,
+      "events": [
+        "edge_certificate_reject"
+      ],
+      "request_id": "a7271e83ddbe457585da424309d385ed",
+      "status": "PASS"
+    },
+    {
+      "id": "F08",
+      "layer": "edge",
+      "expected_reason": "invalid_forwarding",
+      "observed_reason": "invalid_forwarding",
+      "adapter_status": 403,
+      "backend_calls": 0,
+      "events": [
+        "edge_certificate_reject"
+      ],
+      "request_id": "cf81b116f1f642bbbea753f05a8b7014",
+      "status": "PASS"
+    },
+    {
+      "id": "F09",
+      "layer": "edge",
+      "expected_reason": "certificate_revoked",
+      "observed_reason": "certificate_revoked",
+      "adapter_status": 403,
+      "backend_calls": 0,
+      "events": [
+        "edge_certificate_reject"
+      ],
+      "request_id": "09b3899b8c6a4a7c974543590560d49a",
+      "status": "PASS"
+    },
+    {
+      "id": "F10",
+      "layer": "edge",
+      "expected_reason": "revocation_status_unavailable",
+      "observed_reason": "revocation_status_unavailable",
+      "adapter_status": 503,
+      "backend_calls": 0,
+      "events": [
+        "edge_certificate_reject"
+      ],
+      "request_id": "0c56e7b013ff4ae3b3e329e9610f0ce6",
+      "status": "PASS"
+    },
+    {
+      "id": "F11",
+      "layer": "edge",
+      "expected_reason": "revocation_status_unavailable",
+      "observed_reason": "revocation_status_unavailable",
+      "adapter_status": 503,
+      "backend_calls": 0,
+      "events": [
+        "edge_certificate_reject"
+      ],
+      "request_id": "d95fe7ad9bed478ba7301663b70e66cd",
+      "status": "PASS"
+    },
+    {
+      "id": "F12",
+      "layer": "edge",
+      "expected_reason": "revocation_status_unavailable",
+      "observed_reason": "revocation_status_unavailable",
+      "adapter_status": 503,
+      "backend_calls": 0,
+      "events": [
+        "edge_certificate_reject"
+      ],
+      "request_id": "3ee301f7ff8a4640a925db5243e7bf60",
+      "status": "PASS"
+    },
+    {
+      "id": "F13",
+      "layer": "oauth",
+      "expected_reason": "missing_token",
+      "observed_reason": "missing_token",
+      "adapter_status": 401,
+      "backend_calls": 0,
+      "events": [
+        "edge_certificate_verified",
+        "oauth_decision"
+      ],
+      "request_id": "aac459d13d2f41d2a42b6201eb842933",
+      "status": "PASS"
+    },
+    {
+      "id": "F14",
+      "layer": "oauth",
+      "expected_reason": "malformed_token",
+      "observed_reason": "malformed_token",
+      "adapter_status": 401,
+      "backend_calls": 0,
+      "events": [
+        "edge_certificate_verified",
+        "oauth_decision"
+      ],
+      "request_id": "298aa7b451b24f48a61cb40cd3b23a50",
+      "status": "PASS"
+    },
+    {
+      "id": "F15",
+      "layer": "oauth",
+      "expected_reason": "expired_token",
+      "observed_reason": "expired_token",
+      "adapter_status": 401,
+      "backend_calls": 0,
+      "events": [
+        "edge_certificate_verified",
+        "oauth_decision"
+      ],
+      "request_id": "21586bec4db242b398ffe94d9db6cb05",
+      "status": "PASS"
+    },
+    {
+      "id": "F16",
+      "layer": "oauth",
+      "expected_reason": "wrong_audience",
+      "observed_reason": "wrong_audience",
+      "adapter_status": 401,
+      "backend_calls": 0,
+      "events": [
+        "edge_certificate_verified",
+        "oauth_decision"
+      ],
+      "request_id": "91cddd4cb3fe46209fb5457ab62971ee",
+      "status": "PASS"
+    },
+    {
+      "id": "F17",
+      "layer": "oauth",
+      "expected_reason": "certificate_token_mismatch",
+      "observed_reason": "certificate_token_mismatch",
+      "adapter_status": 403,
+      "backend_calls": 0,
+      "events": [
+        "edge_certificate_verified",
+        "oauth_decision"
+      ],
+      "request_id": "26d9ed836cb74b0a8b4f27a4122f223e",
+      "status": "PASS"
+    },
+    {
+      "id": "F18",
+      "layer": "oauth",
+      "expected_reason": "algorithm_or_header",
+      "observed_reason": "algorithm_or_header",
+      "adapter_status": 401,
+      "backend_calls": 0,
+      "events": [
+        "edge_certificate_verified",
+        "oauth_decision"
+      ],
+      "request_id": "7ff85b4127d44c9f9f70deede5859417",
+      "status": "PASS"
+    },
+    {
+      "id": "F19",
+      "layer": "policy",
+      "expected_reason": "default_deny",
+      "observed_reason": "default_deny",
+      "adapter_status": 403,
+      "backend_calls": 0,
+      "events": [
+        "edge_certificate_verified",
+        "oauth_decision",
+        "policy_decision",
+        "upstream_request"
+      ],
+      "request_id": "9987015a683f4dd39d0974ffbb7e6917",
+      "status": "PASS"
+    },
+    {
+      "id": "F20",
+      "layer": "policy",
+      "expected_reason": "default_deny",
+      "observed_reason": "default_deny",
+      "adapter_status": 403,
+      "backend_calls": 0,
+      "events": [
+        "edge_certificate_verified",
+        "oauth_decision",
+        "policy_decision",
+        "upstream_request"
+      ],
+      "request_id": "c55cf1fd62014e88b8de52ffcecd80d0",
+      "status": "PASS"
+    },
+    {
+      "id": "F21",
+      "layer": "policy",
+      "expected_reason": "default_deny",
+      "observed_reason": "default_deny",
+      "adapter_status": 403,
+      "backend_calls": 0,
+      "events": [
+        "edge_certificate_verified",
+        "oauth_decision",
+        "policy_decision",
+        "upstream_request"
+      ],
+      "request_id": "ddd230f74de94aa88ef4f472758c201e",
+      "status": "PASS"
+    },
+    {
+      "id": "F22",
+      "layer": "policy",
+      "expected_reason": "invalid_arguments",
+      "observed_reason": "invalid_arguments",
+      "adapter_status": 400,
+      "backend_calls": 0,
+      "events": [
+        "edge_certificate_verified",
+        "oauth_decision",
+        "policy_decision",
+        "upstream_request"
+      ],
+      "request_id": "de2831c22f534f25983566211c3c1fec",
+      "status": "PASS"
+    },
+    {
+      "id": "F23",
+      "layer": "policy",
+      "expected_reason": "invalid_arguments",
+      "observed_reason": "invalid_arguments",
+      "adapter_status": 400,
+      "backend_calls": 0,
+      "events": [
+        "edge_certificate_verified",
+        "oauth_decision",
+        "policy_decision",
+        "upstream_request"
+      ],
+      "request_id": "66f4f781ea3247be92bd6e85127707c2",
+      "status": "PASS"
+    },
+    {
+      "id": "F24",
+      "layer": "policy",
+      "expected_reason": "invalid_arguments",
+      "observed_reason": "invalid_arguments",
+      "adapter_status": 400,
+      "backend_calls": 0,
+      "events": [
+        "edge_certificate_verified",
+        "oauth_decision",
+        "policy_decision",
+        "upstream_request"
+      ],
+      "request_id": "82fa726fd0fc4e419dc2e530b1577325",
+      "status": "PASS"
+    },
+    {
+      "id": "F25",
+      "layer": "policy",
+      "expected_reason": "pdp_invalid_response",
+      "observed_reason": "pdp_invalid_response",
+      "adapter_status": 503,
+      "backend_calls": 0,
+      "events": [
+        "edge_certificate_verified",
+        "oauth_decision",
+        "policy_decision",
+        "upstream_request"
+      ],
+      "request_id": "6cbf50eab31c4486b101f6a9fd8534fe",
+      "status": "PASS"
+    },
+    {
+      "id": "F26",
+      "layer": "policy",
+      "expected_reason": "pdp_invalid_response",
+      "observed_reason": "pdp_invalid_response",
+      "adapter_status": 503,
+      "backend_calls": 0,
+      "events": [
+        "edge_certificate_verified",
+        "oauth_decision",
+        "policy_decision",
+        "upstream_request"
+      ],
+      "request_id": "3fdaac2086a3478bbff627397176825d",
+      "status": "PASS"
+    },
+    {
+      "id": "F27",
+      "layer": "policy",
+      "expected_reason": "pdp_invalid_response",
+      "observed_reason": "pdp_invalid_response",
+      "adapter_status": 503,
+      "backend_calls": 0,
+      "events": [
+        "edge_certificate_verified",
+        "oauth_decision",
+        "policy_decision",
+        "upstream_request"
+      ],
+      "request_id": "a085580493524753a38a2b0d342992a4",
+      "status": "PASS"
+    },
+    {
+      "id": "F28",
+      "layer": "policy",
+      "expected_reason": "pdp_unavailable",
+      "observed_reason": "pdp_unavailable",
+      "adapter_status": 503,
+      "backend_calls": 0,
+      "events": [
+        "edge_certificate_verified",
+        "oauth_decision",
+        "policy_decision",
+        "upstream_request"
+      ],
+      "request_id": "1414865e70fe4bef9ce9dac10b82d863",
+      "status": "PASS"
+    },
+    {
+      "id": "F29",
+      "layer": "policy",
+      "expected_reason": "explicit_grant",
+      "observed_reason": "explicit_grant",
+      "adapter_status": 200,
+      "backend_calls": 1,
+      "events": [
+        "edge_certificate_verified",
+        "oauth_decision",
+        "policy_decision",
+        "policy_dispatch",
+        "tool_dispatch",
+        "backend_operation",
+        "tool_decision",
+        "policy_receipt",
+        "upstream_request"
+      ],
+      "request_id": "b272b6ed0f1a46b5aae5e197227fd43e",
+      "status": "PASS"
+    }
+  ],
+  "runtime_versions": {
+    "mcp": "1.29.0",
+    "uvicorn": "0.52.1",
+    "pydantic": "2.13.4",
+    "cryptography": "50.0.0",
+    "httpx": "0.28.1",
+    "pyjwt": "2.13.0"
+  },
+  "checks": [
+    {
+      "check": "traceability",
+      "status": "PASS",
+      "detail": "15 typed threats, all STRIDE and OWASP LLM 2025 IDs, exact fixture/live IDs"
+    },
+    {
+      "check": "F01",
+      "status": "PASS",
+      "detail": "explicit_grant"
+    },
+    {
+      "check": "F02",
+      "status": "PASS",
+      "detail": "unapproved_peer"
+    },
+    {
+      "check": "F03",
+      "status": "PASS",
+      "detail": "unapproved_peer"
+    },
+    {
+      "check": "F04",
+      "status": "PASS",
+      "detail": "unapproved_peer"
+    },
+    {
+      "check": "F05",
+      "status": "PASS",
+      "detail": "invalid_edge_certificate"
+    },
+    {
+      "check": "F06",
+      "status": "PASS",
+      "detail": "invalid_forwarding"
+    },
+    {
+      "check": "F07",
+      "status": "PASS",
+      "detail": "invalid_forwarding"
+    },
+    {
+      "check": "F08",
+      "status": "PASS",
+      "detail": "invalid_forwarding"
+    },
+    {
+      "check": "F09",
+      "status": "PASS",
+      "detail": "certificate_revoked"
+    },
+    {
+      "check": "F10",
+      "status": "PASS",
+      "detail": "revocation_status_unavailable"
+    },
+    {
+      "check": "F11",
+      "status": "PASS",
+      "detail": "revocation_status_unavailable"
+    },
+    {
+      "check": "F12",
+      "status": "PASS",
+      "detail": "revocation_status_unavailable"
+    },
+    {
+      "check": "F13",
+      "status": "PASS",
+      "detail": "missing_token"
+    },
+    {
+      "check": "F14",
+      "status": "PASS",
+      "detail": "malformed_token"
+    },
+    {
+      "check": "F15",
+      "status": "PASS",
+      "detail": "expired_token"
+    },
+    {
+      "check": "F16",
+      "status": "PASS",
+      "detail": "wrong_audience"
+    },
+    {
+      "check": "F17",
+      "status": "PASS",
+      "detail": "certificate_token_mismatch"
+    },
+    {
+      "check": "F18",
+      "status": "PASS",
+      "detail": "algorithm_or_header"
+    },
+    {
+      "check": "F19",
+      "status": "PASS",
+      "detail": "default_deny"
+    },
+    {
+      "check": "F20",
+      "status": "PASS",
+      "detail": "default_deny"
+    },
+    {
+      "check": "F21",
+      "status": "PASS",
+      "detail": "default_deny"
+    },
+    {
+      "check": "F22",
+      "status": "PASS",
+      "detail": "invalid_arguments"
+    },
+    {
+      "check": "F23",
+      "status": "PASS",
+      "detail": "invalid_arguments"
+    },
+    {
+      "check": "F24",
+      "status": "PASS",
+      "detail": "invalid_arguments"
+    },
+    {
+      "check": "F25",
+      "status": "PASS",
+      "detail": "pdp_invalid_response"
+    },
+    {
+      "check": "F26",
+      "status": "PASS",
+      "detail": "pdp_invalid_response"
+    },
+    {
+      "check": "F27",
+      "status": "PASS",
+      "detail": "pdp_invalid_response"
+    },
+    {
+      "check": "F28",
+      "status": "PASS",
+      "detail": "pdp_unavailable"
+    },
+    {
+      "check": "F29",
+      "status": "PASS",
+      "detail": "explicit_grant"
+    }
+  ]
+}

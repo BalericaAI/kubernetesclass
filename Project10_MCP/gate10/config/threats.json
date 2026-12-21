@@ -1,0 +1,366 @@
+[
+  {
+    "id": "T01",
+    "stride": [
+      "S",
+      "E"
+    ],
+    "owasp": [],
+    "boundary": "Agent \u2192 gateway \u2192 MCP",
+    "threat": "Impersonated trusted gateway or downgraded TLS",
+    "control": "Native peer certificate pin; TLS1.3; exact upstream identity",
+    "owner": "PKI / platform",
+    "priority": "high",
+    "fixture": [
+      "F02",
+      "F03",
+      "F04"
+    ],
+    "live": [
+      "LIVE-TLS-SDK"
+    ],
+    "predecessor": [
+      "Gate05 real upstream TLS"
+    ],
+    "residual": "Trusted gateway compromise; fixture peer metadata is injected.",
+    "deferred": false
+  },
+  {
+    "id": "T02",
+    "stride": [
+      "S",
+      "T"
+    ],
+    "owasp": [
+      "LLM05:2025"
+    ],
+    "boundary": "Gateway \u2192 MCP",
+    "threat": "Spoofed identity, repeat header or Origin",
+    "control": "Reconstruct forwarded context; validate exact signed client leaf",
+    "owner": "Platform",
+    "priority": "high",
+    "fixture": [
+      "F05",
+      "F06",
+      "F07",
+      "F08"
+    ],
+    "live": [
+      "LIVE-TLS-SDK"
+    ],
+    "predecessor": [],
+    "residual": "Trusted proxy configuration and Kubernetes operator must remain secured.",
+    "deferred": false
+  },
+  {
+    "id": "T03",
+    "stride": [
+      "S",
+      "D"
+    ],
+    "owasp": [],
+    "boundary": "MCP \u2192 PKI",
+    "threat": "Revoked certificate or unavailable/stale/invalid CRL",
+    "control": "Verify signed current CRL; fail closed",
+    "owner": "PKI",
+    "priority": "high",
+    "fixture": [
+      "F09",
+      "F10",
+      "F11",
+      "F12"
+    ],
+    "live": [],
+    "predecessor": [
+      "Gate08 actual revocation/outage"
+    ],
+    "residual": "Compromised issuing CA/root, revocation latency; PKI availability.",
+    "deferred": false
+  },
+  {
+    "id": "T04",
+    "stride": [
+      "S",
+      "E"
+    ],
+    "owasp": [],
+    "boundary": "Client \u2192 identity \u2192 MCP",
+    "threat": "Missing, malformed, expired, wrong audience or mismatched identity token",
+    "control": "Strict JWT signature and claim validation; certificate SAN binding",
+    "owner": "Identity",
+    "priority": "high",
+    "fixture": [
+      "F13",
+      "F14",
+      "F15",
+      "F16",
+      "F17",
+      "F18"
+    ],
+    "live": [
+      "LIVE-OAUTH"
+    ],
+    "predecessor": [
+      "Gate06 OAuth negatives"
+    ],
+    "residual": "Not RFC8705 token-to-leaf binding; same-identity bearer theft window.",
+    "deferred": false
+  },
+  {
+    "id": "T05",
+    "stride": [
+      "E",
+      "I"
+    ],
+    "owasp": [
+      "LLM01:2025",
+      "LLM06:2025"
+    ],
+    "boundary": "MCP \u2192 OPA \u2192 backend",
+    "threat": "Direct prompt-induced cross-kingdom read or excessive agency",
+    "control": "Independent default-deny principal/tool/resource authorization",
+    "owner": "Policy",
+    "priority": "high",
+    "fixture": [
+      "F19",
+      "F21"
+    ],
+    "live": [
+      "LIVE-TLS-SDK"
+    ],
+    "predecessor": [],
+    "residual": "No live model attack test; legitimate own-kingdom misuse remains possible.",
+    "deferred": false
+  },
+  {
+    "id": "T06",
+    "stride": [
+      "E",
+      "T"
+    ],
+    "owasp": [
+      "LLM01:2025",
+      "LLM06:2025"
+    ],
+    "boundary": "Tool output \u2192 agent \u2192 MCP",
+    "threat": "Indirect prompt-induced cross-kingdom write",
+    "control": "Treat model proposals as data; independent authorization",
+    "owner": "Policy / AI",
+    "priority": "high",
+    "fixture": [
+      "F20"
+    ],
+    "live": [],
+    "predecessor": [],
+    "residual": "No actual retrieval or model response exercised; unsafe same-scope action needs approval.",
+    "deferred": false
+  },
+  {
+    "id": "T07",
+    "stride": [
+      "T",
+      "E"
+    ],
+    "owasp": [
+      "LLM05:2025"
+    ],
+    "boundary": "Tool request \u2192 MCP",
+    "threat": "Unsupported URL/destination, kingdom or tool (SSRF-shaped proposal)",
+    "control": "Pydantic strict schema; fixed backend routes; no redirects",
+    "owner": "Application",
+    "priority": "high",
+    "fixture": [
+      "F22",
+      "F23",
+      "F24"
+    ],
+    "live": [
+      "LIVE-CNI"
+    ],
+    "predecessor": [
+      "Gate09 egress"
+    ],
+    "residual": "No genuine SSRF sink exercised; DNS/exfiltration and future URL tools need review.",
+    "deferred": false
+  },
+  {
+    "id": "T08",
+    "stride": [
+      "T",
+      "D"
+    ],
+    "owasp": [
+      "LLM05:2025"
+    ],
+    "boundary": "MCP \u2192 OPA",
+    "threat": "Malformed, stale, mismatched or offline PDP",
+    "control": "Require matching revision, request ID and boolean; deny on failure",
+    "owner": "Policy",
+    "priority": "high",
+    "fixture": [
+      "F25",
+      "F26",
+      "F27",
+      "F28"
+    ],
+    "live": [],
+    "predecessor": [
+      "Gate07 actual policy faults"
+    ],
+    "residual": "OPA compromise or flawed policy; outage interrupts legitimate work.",
+    "deferred": false
+  },
+  {
+    "id": "T09",
+    "stride": [
+      "R"
+    ],
+    "owasp": [],
+    "boundary": "MCP/backend \u2192 reviewer",
+    "threat": "Repudiation or false evidence of authorization",
+    "control": "Correlate gateway, decision and backend receipt IDs, count exact dispatches",
+    "owner": "Audit",
+    "priority": "high",
+    "fixture": [
+      "F01",
+      "F29"
+    ],
+    "live": [
+      "LIVE-RECEIPTS"
+    ],
+    "predecessor": [],
+    "residual": "Logs/hashes are not independently signed or immutable.",
+    "deferred": false
+  },
+  {
+    "id": "T10",
+    "stride": [
+      "E",
+      "I"
+    ],
+    "owasp": [],
+    "boundary": "Agent \u2192 direct backend / MCP",
+    "threat": "Direct Service or Pod-IP bypass",
+    "control": "Default-deny CNI; exact private Services and endpoint inventory",
+    "owner": "Network",
+    "priority": "high",
+    "fixture": [],
+    "live": [
+      "LIVE-CNI",
+      "LIVE-EXPOSURE"
+    ],
+    "predecessor": [
+      "Gate09 320 TCP observations"
+    ],
+    "residual": "Node-local/host paths and future CNI policy changes.",
+    "deferred": false
+  },
+  {
+    "id": "T11",
+    "stride": [
+      "D"
+    ],
+    "owasp": [
+      "LLM10:2025"
+    ],
+    "boundary": "Gateway \u2192 services",
+    "threat": "Resource consumption / stall",
+    "control": "Rate, body and idle limits; quotas; bounded jobs",
+    "owner": "Platform",
+    "priority": "high",
+    "fixture": [],
+    "live": [],
+    "predecessor": [
+      "Gate09 actual rate/body/timeout"
+    ],
+    "residual": "Not volumetric DDoS or global token budget; no new load test.",
+    "deferred": false
+  },
+  {
+    "id": "T12",
+    "stride": [
+      "E",
+      "I"
+    ],
+    "owasp": [
+      "LLM02:2025",
+      "LLM07:2025"
+    ],
+    "boundary": "Credentials \u2192 runtime logs / model",
+    "threat": "Secrets or system prompt disclosure",
+    "control": "Strip bearer before tool, mount per-identity credentials; do not send secrets to model",
+    "owner": "Security / AI",
+    "priority": "high",
+    "fixture": [],
+    "live": [
+      "LIVE-EXPOSURE"
+    ],
+    "predecessor": [
+      "Gate09 RBAC and admission"
+    ],
+    "residual": "Model-specific leakage, secret-store and outbound DLP testing deferred.",
+    "deferred": true
+  },
+  {
+    "id": "T13",
+    "stride": [
+      "T"
+    ],
+    "owasp": [
+      "LLM03:2025"
+    ],
+    "boundary": "Build \u2192 deployed workload",
+    "threat": "Compromised dependency or image",
+    "control": "Digest pin, source review, exact manifests",
+    "owner": "Supply chain",
+    "priority": "high",
+    "fixture": [],
+    "live": [
+      "LIVE-EXPOSURE"
+    ],
+    "predecessor": [
+      "Gate09 image inventory"
+    ],
+    "residual": "SBOM/signature, vulnerability and transitive dependency assurance not proven.",
+    "deferred": true
+  },
+  {
+    "id": "T14",
+    "stride": [
+      "T"
+    ],
+    "owasp": [
+      "LLM04:2025",
+      "LLM08:2025"
+    ],
+    "boundary": "RAG / embeddings \u2192 model",
+    "threat": "Poisoned source or cross-tenant embedding recall",
+    "control": "Future tenant-separated provenance and retrieval authorization",
+    "owner": "AI",
+    "priority": "high",
+    "fixture": [],
+    "live": [],
+    "predecessor": [],
+    "residual": "No RAG deployed in this gate; test before enabling.",
+    "deferred": true
+  },
+  {
+    "id": "T15",
+    "stride": [
+      "I"
+    ],
+    "owasp": [
+      "LLM09:2025"
+    ],
+    "boundary": "Model \u2192 analyst",
+    "threat": "False remediation or hallucinated security conclusion",
+    "control": "Future structured evidence citations and human approval; model never authorizes",
+    "owner": "AI / SOC",
+    "priority": "medium",
+    "fixture": [],
+    "live": [],
+    "predecessor": [],
+    "residual": "Gemini/Claude quality and grounding not tested.",
+    "deferred": true
+  }
+]

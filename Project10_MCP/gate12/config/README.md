@@ -1,0 +1,2 @@
+# Configuration
+No new cloud secrets, keys, provider credentials or YAML. Existing gate configs live in their respective directories. The Gate12 session is written at begin with code/report hashes, UTC opening time, approved context and cluster UID. Use the CLI flags in README to pass original public certificate evidence and approved Gate11 image/storage settings. Do not use arbitrary commands or alter the session manifest.

@@ -1,0 +1,1 @@
+<testsuite name="gate12-mock" tests="3" failures="0" errors="0"><testcase name="assurance-unit-tests" classname="mock" /><testcase name="gate10-fixture-negative-tests" classname="mock" /><testcase name="gate11-provider-faults-and-recovery" classname="mock" /></testsuite>
