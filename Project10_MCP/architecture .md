@@ -4,7 +4,7 @@
 
 **Primary platform:** Google Kubernetes Engine (GKE), Vertex AI / Gemini  
 **Optional future parity:** Amazon EKS, Amazon Bedrock / Claude (not live tested)  
-**Project:** [KONG-55](https://theowaf.atlassian.net/browse/KONG-55) | [Deployment README](README.md)
+**Project:** [KONG-55](https://theowaf.atlassian.net/browse/KONG-55) | [Deployment README](readme.md)
 
 ## 1. Start here: what we built and why
 
