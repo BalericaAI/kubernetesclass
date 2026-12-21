@@ -102,11 +102,11 @@ Expect cloud infrastructure, disk, registry and approved Vertex inference charge
 
 ## 5. Repository structure
 
-Extract each of the twelve provided gate archives into the **same project root**, so the gate directories are siblings. Do not leave a second nested project folder or rename the gate directories; validators locate predecessor evidence relative to these paths.
+Students working from this repository can simply `git clone https://github.com/BalericaAI/kubernetesclass.git` and work inside `Project10_MCP/` — the twelve gate directories are already siblings there. If you instead received the gates as separate ZIP archives, extract all twelve into the **same project root** so the gate directories are siblings. Either way, do not leave a second nested project folder or rename the gate directories; validators locate predecessor evidence relative to these paths.
 
 ```text
-Project10_MCP_Security_Gateway/
-├── README.md
+Project10_MCP/
+├── readme.md
 ├── gate01/   Environment Preparation
 ├── gate02/   Private MCP Server Foundation
 ├── gate03/   PKI Foundation
