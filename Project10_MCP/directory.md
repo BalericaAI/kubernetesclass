@@ -21,7 +21,7 @@ Three questions should guide your reading:
 2. **Where does it run, and what authority does it have?**
 3. **How can I demonstrate that it worked?**
 
-Read [README.md](README.md) for the deployment sequence and prerequisites. Read [architecture.md](architecture.md) for the trust boundaries, namespace communication matrix and complete architecture. This guide explains how those ideas are implemented in the repository.
+Read [readme.md](readme.md) for the deployment sequence and prerequisites. Read [architecture.md](architecture.md) for the trust boundaries, namespace communication matrix and complete architecture. This guide explains how those ideas are implemented in the repository.
 
 ## 2. Project root
 
@@ -29,7 +29,7 @@ Extract the twelve Gate packages into the **same** project root. Validators in l
 
 ```text
 Project10_MCP/
-├── README.md                         # Installation order and project objectives
+├── readme.md                         # Installation order and project objectives
 ├── architecture.md                   # Architecture, trust boundaries, network matrix
 ├── directory.md                      # You are here
 ├── project10_architecture_visuals.pdf # Three-page visual reference
