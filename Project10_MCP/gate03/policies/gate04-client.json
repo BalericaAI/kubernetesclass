@@ -1,0 +1,32 @@
+{
+  "allowed_domains": [
+    "agent.p10-security-testing.svc.cluster.local"
+  ],
+  "allow_bare_domains": true,
+  "allow_subdomains": false,
+  "allow_glob_domains": false,
+  "allow_any_name": false,
+  "allow_localhost": false,
+  "allow_ip_sans": false,
+  "allowed_uri_sans": [],
+  "allowed_other_sans": [],
+  "allow_wildcard_certificates": false,
+  "enforce_hostnames": true,
+  "require_cn": true,
+  "use_csr_common_name": false,
+  "use_csr_sans": false,
+  "key_type": "ec",
+  "key_bits": 384,
+  "key_usage": [
+    "DigitalSignature"
+  ],
+  "server_flag": false,
+  "client_flag": true,
+  "code_signing_flag": false,
+  "email_protection_flag": false,
+  "ttl": "30m",
+  "max_ttl": "30m",
+  "not_before_duration": "30s",
+  "no_store": false,
+  "basic_constraints_valid_for_non_ca": true
+}

@@ -1,0 +1,6 @@
+mcp==1.30.0
+pydantic==2.13.4
+httpx==0.28.1
+uvicorn==0.52.1
+starlette==1.6.0
+anyio==4.14.2

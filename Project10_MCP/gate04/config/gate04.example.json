@@ -1,0 +1,4 @@
+{
+  "image": "REGION-docker.pkg.dev/PROJECT/REPOSITORY/nginx-unprivileged@sha256:REPLACE_WITH_APPROVED_DIGEST",
+  "run_id": "0123456789"
+}

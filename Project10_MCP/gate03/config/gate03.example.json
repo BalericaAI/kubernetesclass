@@ -1,0 +1,4 @@
+{
+  "image": "REGION-docker.pkg.dev/PROJECT/REPOSITORY/openbao@sha256:REPLACE_WITH_APPROVED_DIGEST",
+  "storage_class": "standard-rwo"
+}
