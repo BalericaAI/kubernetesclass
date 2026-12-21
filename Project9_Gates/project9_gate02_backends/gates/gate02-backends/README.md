@@ -3,7 +3,7 @@
 
 **Daneel Center of Cloud, AI & DevOps — Kubernetes Security Engineering**
 
-[Project README](../../README.md) · [Architecture](../../architecture.md) · [Directory specification](../../directory.md) · [Threat model](../../threat-model.md) · [Jira KONG-3](https://theowaf.atlassian.net/browse/KONG-3)
+[Project README](../../readme.md) · [Architecture](../../architecture.md) · [Directory specification](../../directory.md) · [Threat model](../../threat-model.md) · [Jira KONG-3](https://theowaf.atlassian.net/browse/KONG-3)
 
 ## 1. Mission
 

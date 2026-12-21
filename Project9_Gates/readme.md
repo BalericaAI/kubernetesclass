@@ -22,7 +22,7 @@ cd kubernetesclass/Project9_Gates
 for d in project9_gate*/; do
   cp -r "${d}." ../../Project9_OPA_Runtime/
 done
-cp readme.md architecture.md directory.md threat-model.md ../../Project9_OPA_Runtime/
+cp readme.md architecture.md directory.md threat-model.md .gitignore ../../Project9_OPA_Runtime/
 cd ../../Project9_OPA_Runtime
 ```
 

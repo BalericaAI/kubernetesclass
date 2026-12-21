@@ -1,0 +1,35 @@
+# Root .gitignore starting policy — see directory.md section 11.
+# Defense in depth, not a complete secret detection system.
+
+# Local Python and test environment
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local deployment settings and credentials
+.env
+.env.*
+!.env.example
+requirements/lab-config.local.yaml
+secrets/
+*.key
+*.pem
+*.p12
+*.pfx
+*.kubeconfig
+credentials.local.*
+**/*-secret.local.yaml
+
+# Generated, potentially sensitive outputs
+evidence/*
+!evidence/README.md
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+build/
+dist/
+policies/release/generated/
