@@ -10,7 +10,7 @@
 | Date | 18 December 2026 |
 | Jira | [KONG-1 — Architecture Freeze and Project Foundation](https://theowaf.atlassian.net/browse/KONG-1) |
 | System | Project9_OPA_Runtime |
-| Baseline | [architecture.md](architecture.md), [directory.md](directory.md), [README.md](README.md) |
+| Baseline | [architecture.md](architecture.md), [directory.md](directory.md), [readme.md](readme.md) |
 | Assessment status | Design review; risks and controls are proposed; no deployed controls have been assessed |
 | Review owners | Instructor (risk/sign-off), student (implementation, testing and evidence) |
 
