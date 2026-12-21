@@ -1,0 +1,4 @@
+# Local validation status
+
+Authoring environment: Python tests use actual installed pinned Python dependencies from Gate06. Six test methods passed, including 32 independent grant cases, strict input/output negative cases, mock PDP unavailable/malformed/timeout, no backend dispatch after deny, rendering, evidence-correlation tamper rejection and actual TLS 1.3 to a local MCP SDK server with signed fixture OAuth tokens and mock PDP; real synthetic ASGI dispatch.
+37 explicit Rego test files were generated successfully. **OPA executable not available locally; actual Rego compilation/evaluation and server mTLS were not executed.** Gate07 requires reviewed OPA CLI and live GKE. NGINX, Keycloak, OpenBao and actual GKE networking were not run in this environment. No live evidence fabricated. Run exact README procedure before marking PASS.

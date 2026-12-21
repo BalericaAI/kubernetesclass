@@ -1,0 +1,3 @@
+# Claude Code review rules
+
+Use plan/read-only mode in a separate credential-free source-only copy. Do not access private identities, key material, tokens, kubeconfig, local configs, realm export, Secret values or real evidence. Do not run kubectl/gcloud/terraform/docker/bao, issuance, deployment, cleanup or cloud mutation. Never recommend insecure TLS, unverified JWT decode, ignoring issuer/audience/expiry, learning identity from token, broad ingress or fabricated PASS. Human authorizes changes. The .claude/settings.json deny patterns are defense in depth, not a sandbox. Vertex Gemini active and Bedrock Claude optional; models cannot decide security acceptance.

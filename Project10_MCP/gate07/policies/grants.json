@@ -1,0 +1,74 @@
+[
+  {
+    "client_id": "p10-agent",
+    "tool": "get_kingdom_status",
+    "resource": {
+      "kingdom": "falcon",
+      "kind": "kingdom",
+      "target": "status"
+    }
+  },
+  {
+    "client_id": "p10-agent",
+    "tool": "list_kingdom_services",
+    "resource": {
+      "kingdom": "falcon",
+      "kind": "kingdom",
+      "target": "services"
+    }
+  },
+  {
+    "client_id": "p10-agent",
+    "tool": "read_kingdom_data",
+    "resource": {
+      "kingdom": "falcon",
+      "kind": "note",
+      "target": "mission"
+    }
+  },
+  {
+    "client_id": "p10-agent",
+    "tool": "read_kingdom_data",
+    "resource": {
+      "kingdom": "falcon",
+      "kind": "note",
+      "target": "cargo"
+    }
+  },
+  {
+    "client_id": "p10-agent",
+    "tool": "write_kingdom_data",
+    "resource": {
+      "kingdom": "falcon",
+      "kind": "note",
+      "target": "mission"
+    }
+  },
+  {
+    "client_id": "p10-other",
+    "tool": "get_kingdom_status",
+    "resource": {
+      "kingdom": "lindworm",
+      "kind": "kingdom",
+      "target": "status"
+    }
+  },
+  {
+    "client_id": "p10-other",
+    "tool": "list_kingdom_services",
+    "resource": {
+      "kingdom": "lindworm",
+      "kind": "kingdom",
+      "target": "services"
+    }
+  },
+  {
+    "client_id": "p10-other",
+    "tool": "read_kingdom_data",
+    "resource": {
+      "kingdom": "lindworm",
+      "kind": "note",
+      "target": "cargo"
+    }
+  }
+]

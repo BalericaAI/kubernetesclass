@@ -1,0 +1,3 @@
+# Claude Code source review rules
+
+Use plan/read-only mode in a separate credential-free source-only copy. Never read private key material, actual certs, SecretID/RoleID, OAuth secrets, tokens, kubeconfig, actual enrollment files, local configs, realm export, live evidence or CRL snapshots. No cloud mutations, kubectl/gcloud/terraform/docker/bao, issuance, fault or cleanup scripts. No insecure TLS, stale CRL fallback, wildcard roles, key reuse, shortened timer for live evidence, fabricated PASS or permission granted by an LLM. Human reviews patch suggestions. .claude/settings.json is defense in depth, not a sandbox. Vertex Gemini active, Bedrock Claude optional; model is not PKI authority.

@@ -1,0 +1,3 @@
+# Claude Code review rules
+
+Use plan/read-only mode in a credential-free source-only copy. No private keys, tokens, kubeconfig, actual identities, local configs, credentials, realm export, evidence, or cluster mutations. Never weaken TLS, OAuth, OPA default deny, strict response schema, request ID/revision check, NetworkPolicy or log sanitization. No bypass/fallback authorization, role from model/user, or fabricated PASS. Human reviews changes. The .claude/settings.json restrictions are not a sandbox. Model output cannot authorize a tool. Vertex Gemini active, Bedrock Claude optional. LangGraph state and later model orchestration cannot bypass enforcement.
