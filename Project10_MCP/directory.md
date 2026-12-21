@@ -28,7 +28,7 @@ Read [README.md](README.md) for the deployment sequence and prerequisites. Read 
 Extract the twelve Gate packages into the **same** project root. Validators in later Gates locate earlier source files, local configurations and live evidence using sibling paths.
 
 ```text
-Project10_MCP_Security_Gateway/
+Project10_MCP/
 ├── README.md                         # Installation order and project objectives
 ├── architecture.md                   # Architecture, trust boundaries, network matrix
 ├── directory.md                      # You are here
