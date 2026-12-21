@@ -1,0 +1,20 @@
+{
+  "cloud": "gcp",
+  "provider": "vertex",
+  "model_family": "gemini",
+  "project": "REPLACE_GCP_PROJECT",
+  "cluster_location": "us-central1-a",
+  "cluster": "REPLACE_CLUSTER",
+  "vertex_location": "us-central1",
+  "model_id": "REPLACE_APPROVED_GEMINI_MODEL_ID",
+  "artifact_location": "us-central1",
+  "artifact_repository": "REPLACE_REPOSITORY",
+  "probe_image": "REPLACE_WITH_ARTIFACT_REGISTRY_IMAGE_AT_SHA256_DIGEST",
+  "dns": {
+    "mode": "pod-selector",
+    "namespace": "kube-system",
+    "labels": {"k8s-app": "kube-dns"}
+  },
+  "google_api_cidr": "199.36.153.8/30",
+  "fallback_enabled": false
+}

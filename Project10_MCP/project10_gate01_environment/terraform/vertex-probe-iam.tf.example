@@ -1,0 +1,20 @@
+# Incorporate into the EXISTING reviewed Terraform GCP environment (not a new state).
+# Use a distinct dedicated project per student or equally effective IAM isolation.
+# A KSA namespace/name principal is shared across clusters in the same WIF pool.
+# API must already be enabled; no node service account needs model inference.
+variable "project10_gcp_project_id" { type = string }
+data "google_project" "project10" {
+  project_id = var.project10_gcp_project_id
+}
+resource "google_project_iam_custom_role" "project10_vertex_probe" {
+  project     = var.project10_gcp_project_id
+  role_id     = "project10VertexProbe"
+  title       = "Project 10 Gemini inference probe"
+  description = "Only inference for the lab smoke test"
+  permissions = ["aiplatform.endpoints.predict"]
+}
+resource "google_project_iam_member" "project10_vertex_probe" {
+  project = var.project10_gcp_project_id
+  role    = google_project_iam_custom_role.project10_vertex_probe.name
+  member  = "principal://iam.googleapis.com/projects/${data.google_project.project10.number}/locations/global/workloadIdentityPools/${var.project10_gcp_project_id}.svc.id.goog/subject/ns/p10-observability/sa/vertex-probe-sa"
+}

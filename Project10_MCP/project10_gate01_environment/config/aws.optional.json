@@ -1,0 +1,9 @@
+{
+  "cloud": "aws",
+  "provider": "bedrock",
+  "model_family": "claude",
+  "region": "REPLACE_AWS_REGION",
+  "model_id": "REPLACE_APPROVED_CLAUDE_MODEL_OR_INFERENCE_PROFILE_ID",
+  "fallback_enabled": false,
+  "status": "Optional future overlay; not deployed or accepted in Gate 01"
+}
