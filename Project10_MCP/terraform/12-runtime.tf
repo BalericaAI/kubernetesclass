@@ -1,25 +1,6 @@
-# Runs `gcloud container clusters get-credentials` after apply so kubectl
-# works locally. CI sets fetch_kubeconfig=false (no kubeconfig needed there).
-variable "fetch_kubeconfig" {
-  type    = bool
-  default = true
-}
-
-resource "null_resource" "get_credentials" {
-  count = var.fetch_kubeconfig ? 1 : 0
-
-  triggers = {
-    cluster_id = google_container_cluster.primary.id
-  }
-
-  provisioner "local-exec" {
-    command = "gcloud container clusters get-credentials primary --zone us-central1-a --project ${var.project_id}"
-  }
-
-  depends_on = [
-    google_container_cluster.primary
-  ]
-}
+# Fetch kubeconfig after apply (run it yourself; not done inside Terraform
+# so local and CI runs produce identical plans):
+#   gcloud container clusters get-credentials primary --zone us-central1-a --project seir-1-490120
 
 output "kubectl_command" {
   value = "kubectl get nodes"

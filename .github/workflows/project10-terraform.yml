@@ -34,7 +34,6 @@ permissions:
 env:
   TF_IN_AUTOMATION: "true"
   TF_INPUT: "false"
-  TF_VAR_fetch_kubeconfig: "false"
   TF_VERSION: "1.17.1"
   WORKDIR: Project10_MCP/terraform
 
@@ -94,7 +93,7 @@ jobs:
           echo "changes=$([ "$code" -eq 2 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
 
   apply:
-    name: ${{ inputs.action == 'destroy' && 'Destroy' || 'Apply' }}
+    name: Apply
     needs: plan
     if: >-
       needs.plan.outputs.changes == 'true' && (

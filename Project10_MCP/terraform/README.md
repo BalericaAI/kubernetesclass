@@ -15,7 +15,7 @@ apply/dependency order.
 | `9-cluster.tf` | Private GKE cluster: VPC-native, Workload Identity, **Dataplane V2** (NetworkPolicy enforcement — required by Gates 01 and 09) |
 | `10-nodepool.tf` | General pool (autoscaling 1–3) and tainted spot pool |
 | `11-serviceaccount.tf` | Node service account and baseline IAM |
-| `12-runtime.tf` | kubeconfig convenience (`get-credentials`; off in CI via `fetch_kubeconfig=false`) |
+| `12-runtime.tf` | Outputs, including the `get-credentials` command to run after apply |
 | `13-vertex-agent-iam.tf` | Vertex AI API + the `vertex-gke-agent` demo identity |
 | `14-project10-lab.tf` | Gate01 prerequisites: Artifact Registry repo + node pull IAM, private `googleapis.com` DNS/VIP route (199.36.153.8/30), and the `project10VertexProbe` role bound to `ns/p10-observability/sa/vertex-probe-sa` |
 
