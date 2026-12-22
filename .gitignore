@@ -1,0 +1,19 @@
+# Terraform: local working dir, state, plans and variable files
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+plan.txt
+*.tfvars
+*.tfvars.json
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Credentials must never be committed (this lab uses Workload Identity only)
+*credentials*.json
+*-key.json
+.env

@@ -1,6 +1,6 @@
 variable "project_id" {
-    type    = string
-    default = "seir-1-490120"
+  type    = string
+  default = "seir-1-490120"
 }
 variable "region" {
   default = "us-central1"
