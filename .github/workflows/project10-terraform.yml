@@ -1,0 +1,140 @@
+# Project 10 GCP infrastructure (Project10_MCP/terraform).
+#   pull_request   -> fmt/validate + read-only plan (tf-planner, no state lock)
+#   push to main   -> plan + apply, gated by the "production" environment
+#   manual run     -> plan | apply | destroy, apply/destroy gated the same way
+# Auth: Workload Identity Federation, see Project10_MCP/terraform/ci/bootstrap-github-wif.sh
+name: Project10 Terraform
+
+on:
+  pull_request:
+    paths:
+      - "Project10_MCP/terraform/**"
+      - ".github/workflows/project10-terraform.yml"
+  push:
+    branches: [main]
+    paths:
+      - "Project10_MCP/terraform/**"
+      - ".github/workflows/project10-terraform.yml"
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "What to run"
+        type: choice
+        options: [plan, apply, destroy]
+        default: plan
+
+# One Terraform run at a time against the shared state; never cancel an apply.
+concurrency:
+  group: project10-terraform
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  TF_IN_AUTOMATION: "true"
+  TF_INPUT: "false"
+  TF_VAR_fetch_kubeconfig: "false"
+  TF_VERSION: "1.17.1"
+  WORKDIR: Project10_MCP/terraform
+
+jobs:
+  plan:
+    name: Plan
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: ${{ env.WORKDIR }}
+    outputs:
+      changes: ${{ steps.plan.outputs.changes }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+          terraform_wrapper: false
+
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_PLANNER_SA }}
+
+      - name: Format check
+        run: terraform fmt -check -recursive -diff
+
+      - name: Init
+        run: terraform init
+
+      - name: Validate
+        run: terraform validate -no-color
+
+      - name: Plan
+        id: plan
+        run: |
+          set +e
+          DESTROY_FLAG=""
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.action }}" = "destroy" ]; then
+            DESTROY_FLAG="-destroy"
+          fi
+          terraform plan -lock=false -no-color -detailed-exitcode $DESTROY_FLAG -out=tfplan > plan.txt 2>&1
+          code=$?
+          set -e
+          cat plan.txt
+          {
+            echo "### Terraform plan (${{ github.event_name }})"
+            echo '```'
+            grep -E '^\s+# |^Plan:|^No changes|^Error' plan.txt || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$code" -eq 1 ]; then exit 1; fi
+          echo "changes=$([ "$code" -eq 2 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
+  apply:
+    name: ${{ inputs.action == 'destroy' && 'Destroy' || 'Apply' }}
+    needs: plan
+    if: >-
+      needs.plan.outputs.changes == 'true' && (
+        (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+        (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' &&
+         (inputs.action == 'apply' || inputs.action == 'destroy'))
+      )
+    runs-on: ubuntu-latest
+    # Required-reviewer protection on this environment is the approval gate,
+    # and the only subject tf-applier trusts.
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: ${{ env.WORKDIR }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+          terraform_wrapper: false
+
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_APPLIER_SA }}
+
+      - name: Init
+        run: terraform init
+
+      # Re-plan under the state lock: what gets applied is what is planned
+      # now, not a stale artifact from the read-only plan job.
+      - name: Plan (locked)
+        run: |
+          DESTROY_FLAG=""
+          if [ "${{ inputs.action }}" = "destroy" ]; then DESTROY_FLAG="-destroy"; fi
+          terraform plan -no-color $DESTROY_FLAG -out=tfplan
+
+      - name: Apply
+        run: terraform apply -no-color tfplan
