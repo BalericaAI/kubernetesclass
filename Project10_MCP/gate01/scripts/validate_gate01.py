@@ -17,6 +17,8 @@ class Unavailable(Exception):
 
 def run(args, timeout=45):
     try:
+        # Resolve via PATH/PATHEXT so Windows finds gcloud.cmd; no-op elsewhere.
+        args = [shutil.which(args[0]) or args[0], *args[1:]]
         return subprocess.run(args, capture_output=True, text=True, timeout=timeout, check=False)
     except (OSError, subprocess.TimeoutExpired) as exc:
         raise Unavailable(f"{args[0]}: {type(exc).__name__}") from None

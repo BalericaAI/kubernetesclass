@@ -1,0 +1,322 @@
+{
+  "project": "Project10",
+  "gate": "02",
+  "phase": "live",
+  "timestamp": "2026-12-22T03:18:55.808230+00:00",
+  "status": "PASS",
+  "config_sha256": "85fc026d4d9e41e234817c9cc55195daa8dd0586182a907b49967e3ea9d86d03",
+  "gate01_evidence_sha256": "c2e5b2ac2f62809991b9e560be4a23eed4a62192628c403ec060d111b0ee7eb3",
+  "facts": {
+    "autopilot": false,
+    "dataplane_v2": true,
+    "detected_cloud": "gcp",
+    "gate01_config_sha256": "b2436926fc7bb49fd3fcd4ea552e6494e408b5948cfb7116c7e050a6c94f8950",
+    "run_id": "d17202a214",
+    "image": "us-central1-docker.pkg.dev/seir-1-490120/project10/p10-mcp@sha256:0edebc66e6bb508f083d7a38ee50b69625fa2e093d57b34fc3537deff556ea3d",
+    "sdk": "1.30.0",
+    "protocol": "2025-11-25",
+    "trace_ids": [
+      {
+        "request_id": "59a16e02-4e4f-4177-91bf-921360429f47",
+        "kingdom": "falcon",
+        "operation": "get_kingdom_status",
+        "outcome": "success"
+      },
+      {
+        "request_id": "24a20428-1b50-405a-81b9-861cada109c5",
+        "kingdom": "lindworm",
+        "operation": "get_kingdom_status",
+        "outcome": "success"
+      },
+      {
+        "request_id": "1d3f5414-36e1-437d-9071-4419a26dd4c5",
+        "kingdom": "falcon",
+        "operation": "list_kingdom_services",
+        "outcome": "success"
+      },
+      {
+        "request_id": "980a6b56-5df4-43d3-b6bc-e913baf21ac6",
+        "kingdom": "falcon",
+        "operation": "read_kingdom_data",
+        "outcome": "success"
+      },
+      {
+        "request_id": "2dff5f98-91c7-40dd-8824-eecab7ea1dbb",
+        "kingdom": "lindworm",
+        "operation": "read_kingdom_data",
+        "outcome": "success"
+      },
+      {
+        "request_id": "af2d3a6e-bcc8-4f19-8a24-ccd993b6c2c3",
+        "kingdom": "falcon",
+        "operation": "write_kingdom_data",
+        "outcome": "success"
+      },
+      {
+        "request_id": "1389e90e-05d4-481a-bae6-293b96cd6147",
+        "kingdom": "falcon",
+        "operation": "read_kingdom_data",
+        "outcome": "success"
+      },
+      {
+        "request_id": "004d564d-58e5-439c-ae14-5d1bfb063f3c",
+        "kingdom": "lindworm",
+        "operation": "read_kingdom_data",
+        "outcome": "success"
+      },
+      {
+        "request_id": "fc044eb5-7696-48c1-b766-cf831b4ae6fa",
+        "kingdom": "falcon",
+        "operation": "request_kingdom_restart",
+        "outcome": "success"
+      },
+      {
+        "request_id": "9ab311a9-3d78-43eb-8e3d-e366ae9fa9ec",
+        "kingdom": "unknown",
+        "operation": "unknown",
+        "outcome": "rejected"
+      },
+      {
+        "request_id": "b3ff1251-598e-449d-b719-85620077cd2b",
+        "kingdom": "unknown",
+        "operation": "get_kingdom_status",
+        "outcome": "rejected"
+      },
+      {
+        "request_id": "7f8184e0-58fb-4018-929b-5aa665994ea7",
+        "kingdom": "unknown",
+        "operation": "write_kingdom_data",
+        "outcome": "rejected"
+      },
+      {
+        "request_id": "2a2b4938-f6bc-4f4d-af6d-dce3fcaf0090",
+        "kingdom": "unknown",
+        "operation": "write_kingdom_data",
+        "outcome": "rejected"
+      },
+      {
+        "request_id": "7a55cfbd-c7e2-424f-a1c5-54e67f12237a",
+        "kingdom": "unknown",
+        "operation": "request_kingdom_restart",
+        "outcome": "rejected"
+      },
+      {
+        "request_id": "d7545087-4f7c-4f70-931f-192f392e390c",
+        "kingdom": "falcon",
+        "operation": "get_kingdom_status",
+        "outcome": "success"
+      },
+      {
+        "request_id": "343bba4a-8a8a-4afd-a2b5-f3fdc99d4680",
+        "kingdom": "lindworm",
+        "operation": "get_kingdom_status",
+        "outcome": "success"
+      },
+      {
+        "request_id": "f8b5c12a-cfe3-45be-a107-6e2492c48aed",
+        "kingdom": "falcon",
+        "operation": "write_kingdom_data",
+        "outcome": "success"
+      },
+      {
+        "request_id": "7cd68fac-3d7f-4721-8654-d46c16a9cc1b",
+        "kingdom": "falcon",
+        "operation": "read_kingdom_data",
+        "outcome": "success"
+      },
+      {
+        "request_id": "bea86c52-81e4-49e6-b6da-f4d6a3e32712",
+        "kingdom": "falcon",
+        "operation": "get_kingdom_status",
+        "outcome": "success"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "check": "gate01-evidence",
+      "status": "PASS",
+      "detail": "Previous live report and hash match; review authenticity separately"
+    },
+    {
+      "check": "tool-kubectl",
+      "status": "PASS",
+      "detail": "kubectl required"
+    },
+    {
+      "check": "tool-gcloud",
+      "status": "PASS",
+      "detail": "gcloud required"
+    },
+    {
+      "check": "approved-context",
+      "status": "PASS",
+      "detail": "Current context matches explicit deployment configuration"
+    },
+    {
+      "check": "control-plane-endpoint",
+      "status": "PASS",
+      "detail": "Kubeconfig server matches GKE-reported control-plane endpoint"
+    },
+    {
+      "check": "namespace-ownership",
+      "status": "PASS",
+      "detail": "No foreign namespace collision with Project 10 names"
+    },
+    {
+      "check": "gke-running",
+      "status": "PASS",
+      "detail": "GKE API reports RUNNING"
+    },
+    {
+      "check": "workload-identity-pool",
+      "status": "PASS",
+      "detail": "Expected project workload identity pool"
+    },
+    {
+      "check": "network-policy-enforcement-configured",
+      "status": "PASS",
+      "detail": "Dataplane V2 or enabled GKE NetworkPolicy; actual enforcement tested in live phase"
+    },
+    {
+      "check": "cloud-and-ready-nodes",
+      "status": "PASS",
+      "detail": "GCE node provider IDs match configured project; ready WIF-capable node present"
+    },
+    {
+      "check": "vertex-api",
+      "status": "PASS",
+      "detail": "Vertex AI API enabled"
+    },
+    {
+      "check": "artifact-registry",
+      "status": "PASS",
+      "detail": "Configured Artifact Registry Docker repository exists"
+    },
+    {
+      "check": "probe-image-digest",
+      "status": "PASS",
+      "detail": "Configured exact digest exists in Artifact Registry; signed provenance not established"
+    },
+    {
+      "check": "namespace-p10-mcp-gateway",
+      "status": "PASS",
+      "detail": "Namespace active; restricted PSS, scoped SA, quota/limits, exact staged policy set and internal services"
+    },
+    {
+      "check": "namespace-p10-mcp",
+      "status": "PASS",
+      "detail": "Namespace active; restricted PSS, scoped SA, quota/limits, exact staged policy set and internal services"
+    },
+    {
+      "check": "namespace-p10-pki",
+      "status": "PASS",
+      "detail": "Namespace active; restricted PSS, scoped SA, quota/limits, exact staged policy set and internal services"
+    },
+    {
+      "check": "namespace-p10-identity",
+      "status": "PASS",
+      "detail": "Namespace active; restricted PSS, scoped SA, quota/limits, exact staged policy set and internal services"
+    },
+    {
+      "check": "namespace-p10-policy-system",
+      "status": "PASS",
+      "detail": "Namespace active; restricted PSS, scoped SA, quota/limits, exact staged policy set and internal services"
+    },
+    {
+      "check": "namespace-p10-falcon",
+      "status": "PASS",
+      "detail": "Namespace active; restricted PSS, scoped SA, quota/limits, exact staged policy set and internal services"
+    },
+    {
+      "check": "namespace-p10-lindworm",
+      "status": "PASS",
+      "detail": "Namespace active; restricted PSS, scoped SA, quota/limits, exact staged policy set and internal services"
+    },
+    {
+      "check": "namespace-p10-observability",
+      "status": "PASS",
+      "detail": "Namespace active; restricted PSS, scoped SA, quota/limits, exact staged policy set and internal services"
+    },
+    {
+      "check": "namespace-p10-security-testing",
+      "status": "PASS",
+      "detail": "Namespace active; restricted PSS, scoped SA, quota/limits, exact staged policy set and internal services"
+    },
+    {
+      "check": "rbac-deny-get-secrets",
+      "status": "PASS",
+      "detail": "Probe service account denied sensitive Kubernetes capability"
+    },
+    {
+      "check": "rbac-deny-patch-deployments",
+      "status": "PASS",
+      "detail": "Probe service account denied sensitive Kubernetes capability"
+    },
+    {
+      "check": "rbac-deny-create-pods",
+      "status": "PASS",
+      "detail": "Probe service account denied sensitive Kubernetes capability"
+    },
+    {
+      "check": "rbac-deny-list-nodes",
+      "status": "PASS",
+      "detail": "Probe service account denied sensitive Kubernetes capability"
+    },
+    {
+      "check": "deployment-falcon",
+      "status": "PASS",
+      "detail": "One ready and current restricted Pod using exact digest"
+    },
+    {
+      "check": "service-falcon",
+      "status": "PASS",
+      "detail": "Private ClusterIP with exact workload selector and port"
+    },
+    {
+      "check": "deployment-lindworm",
+      "status": "PASS",
+      "detail": "One ready and current restricted Pod using exact digest"
+    },
+    {
+      "check": "service-lindworm",
+      "status": "PASS",
+      "detail": "Private ClusterIP with exact workload selector and port"
+    },
+    {
+      "check": "deployment-mcp-server",
+      "status": "PASS",
+      "detail": "One ready and current restricted Pod using exact digest"
+    },
+    {
+      "check": "service-mcp-server",
+      "status": "PASS",
+      "detail": "Private ClusterIP with exact workload selector and port"
+    },
+    {
+      "check": "job-p10-gate02-exercise-d17202a214",
+      "status": "PASS",
+      "detail": "Expected sanitized live probe checks"
+    },
+    {
+      "check": "job-p10-gate02-denied-d17202a214",
+      "status": "PASS",
+      "detail": "Expected sanitized live probe checks"
+    },
+    {
+      "check": "job-p10-gate02-after-d17202a214",
+      "status": "PASS",
+      "detail": "Expected sanitized live probe checks"
+    },
+    {
+      "check": "negative-test-sequence",
+      "status": "PASS",
+      "detail": "Successful real MCP exercise before blocked client; healthy MCP afterward"
+    },
+    {
+      "check": "cross-service-trace-correlation",
+      "status": "PASS",
+      "detail": "19 exact trace IDs: 14 dispatched with matching backend receipts; 5 rejected without dispatch"
+    }
+  ]
+}
