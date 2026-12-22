@@ -17,3 +17,9 @@ override.tf.json
 *credentials*.json
 *-key.json
 .env
+
+# Project10 gates: local configs, virtualenvs, rendered manifests
+**/.venv/
+**/config/*.local.json
+Project10_MCP/**/rendered/
+__pycache__/

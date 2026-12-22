@@ -1,0 +1,75 @@
+{
+  "project": "Project10",
+  "gate": "01",
+  "phase": "preflight",
+  "timestamp": "2026-12-22T03:06:55.536607+00:00",
+  "status": "PASS",
+  "config_sha256": "b2436926fc7bb49fd3fcd4ea552e6494e408b5948cfb7116c7e050a6c94f8950",
+  "facts": {
+    "autopilot": false,
+    "dataplane_v2": true,
+    "detected_cloud": "gcp"
+  },
+  "checks": [
+    {
+      "check": "tool-kubectl",
+      "status": "PASS",
+      "detail": "kubectl required"
+    },
+    {
+      "check": "tool-gcloud",
+      "status": "PASS",
+      "detail": "gcloud required"
+    },
+    {
+      "check": "approved-context",
+      "status": "PASS",
+      "detail": "Current context matches explicit deployment configuration"
+    },
+    {
+      "check": "control-plane-endpoint",
+      "status": "PASS",
+      "detail": "Kubeconfig server matches GKE-reported control-plane endpoint"
+    },
+    {
+      "check": "namespace-ownership",
+      "status": "PASS",
+      "detail": "No foreign namespace collision with Project 10 names"
+    },
+    {
+      "check": "gke-running",
+      "status": "PASS",
+      "detail": "GKE API reports RUNNING"
+    },
+    {
+      "check": "workload-identity-pool",
+      "status": "PASS",
+      "detail": "Expected project workload identity pool"
+    },
+    {
+      "check": "network-policy-enforcement-configured",
+      "status": "PASS",
+      "detail": "Dataplane V2 or enabled GKE NetworkPolicy; actual enforcement tested in live phase"
+    },
+    {
+      "check": "cloud-and-ready-nodes",
+      "status": "PASS",
+      "detail": "GCE node provider IDs match configured project; ready WIF-capable node present"
+    },
+    {
+      "check": "vertex-api",
+      "status": "PASS",
+      "detail": "Vertex AI API enabled"
+    },
+    {
+      "check": "artifact-registry",
+      "status": "PASS",
+      "detail": "Configured Artifact Registry Docker repository exists"
+    },
+    {
+      "check": "probe-image-digest",
+      "status": "PASS",
+      "detail": "Configured exact digest exists in Artifact Registry; signed provenance not established"
+    }
+  ]
+}
