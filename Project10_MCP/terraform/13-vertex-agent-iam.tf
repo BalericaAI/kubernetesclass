@@ -9,11 +9,17 @@ variable "region" {
 resource "google_project_service" "vertex_ai" {
   project = var.project_id
   service = "aiplatform.googleapis.com"
+
+  # Shared project API: tearing down the lab must not switch it off.
+  disable_on_destroy = false
 }
 
 resource "google_project_service" "logging" {
   project = var.project_id
   service = "logging.googleapis.com"
+
+  # Shared project API: tearing down the lab must not switch it off.
+  disable_on_destroy = false
 }
 
 resource "google_service_account" "vertex_agent" {
